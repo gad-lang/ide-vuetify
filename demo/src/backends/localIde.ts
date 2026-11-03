@@ -112,11 +112,11 @@ export function resetWorkspace(): void {
   fs.reset();
 }
 
-/** firstFile returns the initial file to open — the "01_hello.gad" sample when
+/** firstFile returns the initial file to open — the "hello.gad" sample when
  * present, otherwise the first bundled sample. */
 export function firstFile(): string {
   const files = fs.listFiles();
-  return files.find((p) => p === "01_hello.gad" || p.endsWith("/01_hello.gad")) ?? files[0] ?? "";
+  return files.find((p) => p === "hello.gad" || p.endsWith("/hello.gad")) ?? files[0] ?? "";
 }
 
 export const localIdeApi: IdeApi = {

@@ -26,16 +26,16 @@ function walk(dir: string, acc: string[]): string[] {
 
 // A minimal curated set used when the monorepo samples/ tree is not present.
 const FALLBACK: Record<string, string> = {
-  "01_hello.gad": `// Welcome to the Gad IDE.
+  "hello.gad": `// Welcome to the Gad IDE.
 name := "world"
 println(#"Hello, {name}!")
 `,
-  "02_values.gad": `// Primitive values and typeof.
+  "values.gad": `// Primitive values and typeof.
 for v in [42, 3.14, true, "gad", 'x', nil] {
     println(typeof(v), "=>", repr(v))
 }
 `,
-  "03_functions.gad": `// Functions, closures and variadics.
+  "functions.gad": `// Functions, closures and variadics.
 add := func(a, b) => a + b
 sum := func(*ns) {
     t := 0
