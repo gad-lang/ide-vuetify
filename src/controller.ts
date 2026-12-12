@@ -40,6 +40,9 @@ export type IdeController = ReturnType<typeof createController>;
 
 /** Injection key for the shared controller. */
 export const IdeControllerKey: InjectionKey<IdeController> = Symbol("gad-ide-controller");
+/** IdeGitCommitKey is the commit the IDE was asked to show (GadIde's
+ * gitCommit): the Git panel opens it. */
+export const IdeGitCommitKey: InjectionKey<Ref<string>> = Symbol("gad-ide-git-commit");
 
 /** ControllerHooks feed the reactive props/emits GadIde owns into the controller
  * so the editor-panel toolbar (run profiles, run/debug gating) can live here. */

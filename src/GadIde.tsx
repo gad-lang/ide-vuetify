@@ -8,7 +8,7 @@
 import { computed, defineComponent, onBeforeUnmount, onMounted, provide, reactive, ref, watch, type PropType } from "vue";
 import { DockviewVue, themeDark, themeLight } from "dockview-vue";
 import type { DockviewApi, DockviewReadyEvent, SerializedDockview, VueComponent } from "dockview-vue";
-import { createController, IdeControllerKey } from "./controller";
+import { createController, IdeControllerKey, IdeGitCommitKey } from "./controller";
 import type { IdeApi, RunMode, RunProfile, UploadedFile, Workspace } from "./api";
 import type { FileTypeHandler } from "./fileTypes";
 import PanelExplorer from "./panels/PanelExplorer";
@@ -132,6 +132,9 @@ export default defineComponent({
      * default layout, in this order — with panels [], an IDE of them alone
      * (only Git and Changes: a repository's). */
     openPanels: { type: Array as PropType<string[]>, default: () => [] },
+    /** A commit (its hash) of the repository shown when it opens: the Git
+     * panel open on it (its message, its files) — a link to a commit. */
+    gitCommit: { type: String, default: "" },
     /** The Settings' tabs shown (panels, formatter, transpile, template) —
      * those of the context; none: all. */
     settingsTabs: { type: Array as PropType<string[]>, default: () => [] },
@@ -171,6 +174,7 @@ export default defineComponent({
     });
     provide(IdeControllerKey, ctx);
     provide(IdeMessagesKey, messages);
+    provide(IdeGitCommitKey, computed(() => props.gitCommit));
 
     // External fontSize changes (e.g. a restore) reflect into the controller.
     watch(
@@ -308,6 +312,11 @@ export default defineComponent({
       } catch {
         dv.clear();
         buildDefault(dv);
+      }
+      // a commit asked for: the Git panel open (on it: PanelGit)
+      if (props.gitCommit && !dv.getPanel("git")) {
+        const def = extraDefs.value.find((x) => x.id === "git");
+        if (def) addPanel(dv, def);
       }
       syncVisible();
       lastJSON = JSON.stringify(dv.toJSON());
