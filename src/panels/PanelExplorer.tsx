@@ -202,6 +202,10 @@ export default defineComponent({
                   </VIcon>
                 )}
                 <span class="pnl-ellipsis">{row.node.name}</span>
+                {row.node.layer && (
+                  // the layer of the file, of a layered workspace
+                  <span class="pnl-layer" title={row.node.layer} data-layer={row.node.layer}>{row.node.layer}</span>
+                )}
               </div>
             );
           })}

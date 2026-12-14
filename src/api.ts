@@ -37,6 +37,8 @@ export interface TreeNode {
   name: string;
   path: string;
   dir: boolean;
+  /** the layer of a file of a layered workspace (the server's Layered) */
+  layer?: string;
   children?: TreeNode[];
 }
 

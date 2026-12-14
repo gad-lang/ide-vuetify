@@ -57,6 +57,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* the layer of a file (a layered workspace), at the end of its row */
+.pnl-layer {
+  margin-left: auto;
+  padding: 0 6px;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  line-height: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
 .pnl-list {
   list-style: none;
   padding-left: 0;
