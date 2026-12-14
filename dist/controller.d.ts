@@ -28,6 +28,9 @@ export interface BpMeta {
 export type IdeController = ReturnType<typeof createController>;
 /** Injection key for the shared controller. */
 export declare const IdeControllerKey: InjectionKey<IdeController>;
+/** IdeGitCommitKey is the commit the IDE was asked to show (GadIde's
+ * gitCommit): the Git panel opens it. */
+export declare const IdeGitCommitKey: InjectionKey<Ref<string>>;
 /** ControllerHooks feed the reactive props/emits GadIde owns into the controller
  * so the editor-panel toolbar (run profiles, run/debug gating) can live here. */
 export interface ControllerHooks {

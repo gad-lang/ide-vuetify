@@ -95,6 +95,12 @@ declare const _default: import("vue").DefineComponent<import("vue").ExtractPropT
         type: PropType<string[]>;
         default: () => never[];
     };
+    /** A commit (its hash) of the repository shown when it opens: the Git
+     * panel open on it (its message, its files) — a link to a commit. */
+    gitCommit: {
+        type: StringConstructor;
+        default: string;
+    };
     /** The Settings' tabs shown (panels, formatter, transpile, template) —
      * those of the context; none: all. */
     settingsTabs: {
@@ -211,6 +217,12 @@ declare const _default: import("vue").DefineComponent<import("vue").ExtractPropT
         type: PropType<string[]>;
         default: () => never[];
     };
+    /** A commit (its hash) of the repository shown when it opens: the Git
+     * panel open on it (its message, its files) — a link to a commit. */
+    gitCommit: {
+        type: StringConstructor;
+        default: string;
+    };
     /** The Settings' tabs shown (panels, formatter, transpile, template) —
      * those of the context; none: all. */
     settingsTabs: {
@@ -254,6 +266,7 @@ declare const _default: import("vue").DefineComponent<import("vue").ExtractPropT
     fileTypes: FileTypeHandler[];
     extraPanels: ExtraPanel[];
     openPanels: string[];
+    gitCommit: string;
     settingsTabs: string[];
     headerActions: HeaderAction[];
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
