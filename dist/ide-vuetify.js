@@ -1,13 +1,13 @@
 var Mi = Object.defineProperty;
 var ki = (e, t, n) => t in e ? Mi(e, t, { enumerable: !0, configurable: !0, writable: !0, value: n }) : e[t] = n;
 var ve = (e, t, n) => ki(e, typeof t != "symbol" ? t + "" : t, n);
-import { computed as b, ref as f, shallowRef as $e, reactive as Ce, watch as Y, onScopeDispose as Bi, defineComponent as H, createVNode as i, createTextVNode as x, Fragment as Se, inject as N, mergeProps as A, onMounted as ke, onBeforeUnmount as fe, h as ie, isVNode as ca, provide as We } from "vue";
-import { DEFAULT_GIT_MESSAGES as ji, useWords as Di, useGitMessages as zi, ChangesPanel as Hi, GitPanel as Ei, useStoredSize as et, ResizeHandle as tt, createHttpGitApi as $t } from "@gad-lang/git-vuetify";
+import { computed as P, ref as f, shallowRef as $e, reactive as Ce, watch as Y, onScopeDispose as Bi, defineComponent as H, createVNode as i, createTextVNode as x, Fragment as Se, inject as N, mergeProps as A, onMounted as ke, onBeforeUnmount as fe, h as ie, isVNode as ua, provide as We } from "vue";
+import { DEFAULT_GIT_MESSAGES as ji, useWords as Di, useGitMessages as zi, ChangesPanel as Hi, GitPanel as Ei, useStoredSize as et, ResizeHandle as tt, createHttpGitApi as qt } from "@gad-lang/git-vuetify";
 import { ChangesPanel as Lo, DiffBrowser as Yo, DiffMergeView as Fo, GIT_I18N_MESSAGES as Uo, GIT_I18N_NAMESPACE as Jo, GIT_MESSAGES_PT_BR as Xo, GitPanel as Qo, LANGUAGES as Oo, ResizeHandle as _o, createHttpGitApi as Ko, languageExtensions as qo, languageOf as $o, renamedTo as ed, statusColor as td, treePath as ad, unchangedContent as id, useStoredSize as ld } from "@gad-lang/git-vuetify";
-import { StateField as Ia, RangeSet as ea, StateEffect as jt, Compartment as Xe, EditorState as bt } from "@codemirror/state";
+import { StateField as ca, RangeSet as $t, StateEffect as Bt, Compartment as Xe, EditorState as bt } from "@codemirror/state";
 import { gutter as Ni, EditorView as Me, GutterMarker as Wi, hoverTooltip as wi, Decoration as Re, keymap as Ri } from "@codemirror/view";
 import { indentWithTab as Vi, defaultKeymap as Ti, undo as Li, redo as Yi } from "@codemirror/commands";
-import { oneDark as ta } from "@codemirror/theme-one-dark";
+import { oneDark as ea } from "@codemirror/theme-one-dark";
 import { StreamLanguage as Fi } from "@codemirror/language";
 import { basicSetup as Ui } from "codemirror";
 import { gad as Pt } from "@gad-lang/codemirror-gad";
@@ -21,7 +21,7 @@ import xe from "prismjs";
 import { registerGad as Ki, registerGadTemplate as qi } from "@gad-lang/prism-gad";
 import { VSelect as $i, VBtn as el, VTabs as tl, VTab as al, VTextField as il, VDialog as ll, VCard as nl, VCardTitle as ol, VCardText as dl, VCardActions as rl, VSpacer as sl, VDivider as ul, VMenu as cl, VList as Il, VListItem as gl, VListSubheader as ml, VIcon as pl, VSwitch as vl, VCheckbox as fl, VWindow as hl, VWindowItem as Cl, VCombobox as Sl, VProgressLinear as xl, VBtnToggle as yl } from "vuetify/components";
 import { themeDark as bl, themeLight as Pl, DockviewVue as Gl } from "dockview-vue";
-const Dt = {
+const jt = {
   preview: "Preview",
   settings: "Settings",
   expand: "Expand",
@@ -123,7 +123,7 @@ const Dt = {
   resetConfirm: "Discard all your changes and restore the samples?",
   replaceOne: '"%s" already exists — replace it',
   replaceMany: "%d files already exist — replace them"
-}, ga = {
+}, Ia = {
   preview: "Visualizar",
   settings: "Configurações",
   expand: "Expandir",
@@ -225,36 +225,36 @@ const Dt = {
   resetConfirm: "Descartar todas as suas alterações e restaurar os exemplos?",
   replaceOne: '"%s" já existe — substituí-lo',
   replaceMany: "%d arquivos já existem — substituí-los"
-}, Q = { ...ji, ...Dt }, Zl = "gadIde", zo = {
-  en: { gadIde: Dt },
-  pt: { gadIde: ga }
+}, Q = { ...ji, ...jt }, Zl = "gadIde", zo = {
+  en: { gadIde: jt },
+  pt: { gadIde: Ia }
 }, O = Symbol("gad-ide-messages");
 function Al(e) {
-  const t = Di(Zl, { en: Dt, pt: ga }, e), n = zi(e);
-  return b(() => ({ ...n.value, ...t.value }));
+  const t = Di(Zl, { en: jt, pt: Ia }, e), n = zi(e);
+  return P(() => ({ ...n.value, ...t.value }));
 }
 const we = (e, ...t) => {
   let n = 0;
   return e.replace(/%[sd]/g, () => String(t[n++] ?? ""));
-}, ma = jt.define(), pa = jt.define();
+}, ga = Bt.define(), ma = Bt.define();
 class Ml extends Wi {
   toDOM() {
     const t = document.createElement("span");
     return t.className = "cm-bp-dot", t.textContent = "●", t;
   }
 }
-const Mt = new Ml(), at = Ia.define({
+const Mt = new Ml(), at = ca.define({
   create() {
-    return ea.empty;
+    return $t.empty;
   },
   update(e, t) {
     e = e.map(t.changes);
     for (const n of t.effects)
-      if (n.is(pa))
+      if (n.is(ma))
         e = n.value.on ? e.update({ add: [Mt.range(n.value.pos)] }) : e.update({ filter: (a) => a !== n.value.pos });
-      else if (n.is(ma)) {
+      else if (n.is(ga)) {
         const a = t.state.doc, o = [...new Set(n.value)].filter((l) => l >= 1 && l <= a.lines).sort((l, r) => l - r).map((l) => Mt.range(a.line(l).from));
-        e = ea.of(o);
+        e = $t.of(o);
       }
     return e;
   }
@@ -266,7 +266,7 @@ function kl(e) {
   return t.sort((a, o) => a - o);
 }
 function Bl(e, t) {
-  e.dispatch({ effects: ma.of(t) });
+  e.dispatch({ effects: ga.of(t) });
 }
 function jl(e, t) {
   let n = !1;
@@ -286,7 +286,7 @@ function Dl(e, t) {
         // A single click toggles the breakpoint: it adds one on an empty line and
         // removes it when the line already has one.
         mousedown(a, o) {
-          return a.dispatch({ effects: pa.of({ pos: o.from, on: !jl(a, o.from) }) }), n(a), !0;
+          return a.dispatch({ effects: ma.of({ pos: o.from, on: !jl(a, o.from) }) }), n(a), !0;
         },
         contextmenu(a, o, l) {
           return t ? (l.preventDefault(), t(a.state.doc.lineAt(o.from).number), !0) : !1;
@@ -299,8 +299,8 @@ function Dl(e, t) {
     })
   ];
 }
-const va = jt.define(), zl = Re.line({ class: "cm-debug-line" }), Hl = Re.mark({ class: "cm-debug-node" }), Oe = (e) => /[A-Za-z0-9_]/.test(e);
-function fa(e, t) {
+const pa = Bt.define(), zl = Re.line({ class: "cm-debug-line" }), Hl = Re.mark({ class: "cm-debug-node" }), Oe = (e) => /[A-Za-z0-9_]/.test(e);
+function va(e, t) {
   let n = Math.min(Math.max(t, 0), e.length);
   if (n >= e.length || !Oe(e[n]))
     if (n > 0 && Oe(e[n - 1])) n -= 1;
@@ -312,16 +312,16 @@ function fa(e, t) {
 }
 function El(e, t) {
   if (!t || t.line < 1 || t.line > e.lines) return Re.none;
-  const n = e.line(t.line), a = [zl.range(n.from)], o = fa(n.text, t.col - 1);
+  const n = e.line(t.line), a = [zl.range(n.from)], o = va(n.text, t.col - 1);
   return o && a.push(Hl.range(n.from + o.start, n.from + o.end)), Re.set(a, !0);
 }
-const Nl = Ia.define({
+const Nl = ca.define({
   create() {
     return Re.none;
   },
   update(e, t) {
     e = e.map(t.changes);
-    for (const n of t.effects) n.is(va) && (e = El(t.state.doc, n.value));
+    for (const n of t.effects) n.is(pa) && (e = El(t.state.doc, n.value));
     return e;
   },
   provide: (e) => Me.decorations.from(e)
@@ -330,7 +330,7 @@ function Wl(e, t) {
   return [
     Nl,
     wi((n, a) => {
-      const o = n.state.doc.lineAt(a), l = fa(o.text, a - o.from);
+      const o = n.state.doc.lineAt(a), l = va(o.text, a - o.from);
       if (!l) return null;
       const r = e().get(l.word);
       return r ? {
@@ -380,7 +380,7 @@ function Wl(e, t) {
     })
   ];
 }
-function ha(e) {
+function fa(e) {
   switch (e.slice(e.lastIndexOf(".") + 1).toLowerCase()) {
     case "gad":
       return "gad";
@@ -420,7 +420,7 @@ function ha(e) {
       return "text";
   }
 }
-function aa(e, t, n) {
+function ta(e, t, n) {
   switch (e) {
     case "gad":
       return Pt({ sourceType: "gad", diagnose: t });
@@ -451,7 +451,7 @@ function aa(e, t, n) {
       return [];
   }
 }
-function ia(e) {
+function aa(e) {
   return Me.theme({ "&": { fontSize: e + "px" } });
 }
 class wl {
@@ -468,10 +468,10 @@ class wl {
       extensions: [
         Ui,
         Ri.of([Vi, ...Ti]),
-        this.langComp.of(t.customExtension ? t.customExtension() : aa(t.language, t.diagnose)),
-        this.themeComp.of(t.dark ? ta : []),
+        this.langComp.of(t.customExtension ? t.customExtension() : ta(t.language, t.diagnose)),
+        this.themeComp.of(t.dark ? ea : []),
         this.roComp.of(bt.readOnly.of(!!t.readonly)),
-        this.fontComp.of(ia(t.fontSize ?? 13)),
+        this.fontComp.of(aa(t.fontSize ?? 13)),
         t.breakpoints === !1 ? [] : Dl(
           (a) => {
             var o;
@@ -502,14 +502,14 @@ class wl {
   }
   setLanguage(t, n, a) {
     this.opts.language = t, this.opts.customExtension = a, this.view.dispatch({
-      effects: this.langComp.reconfigure(a ? a() : aa(t, n))
+      effects: this.langComp.reconfigure(a ? a() : ta(t, n))
     });
   }
   setDark(t) {
-    this.view.dispatch({ effects: this.themeComp.reconfigure(t ? ta : []) });
+    this.view.dispatch({ effects: this.themeComp.reconfigure(t ? ea : []) });
   }
   setFontSize(t) {
-    this.view.dispatch({ effects: this.fontComp.reconfigure(ia(t)) });
+    this.view.dispatch({ effects: this.fontComp.reconfigure(aa(t)) });
   }
   setReadonly(t) {
     this.view.dispatch({ effects: this.roComp.reconfigure(bt.readOnly.of(t)) });
@@ -519,7 +519,7 @@ class wl {
   }
   /** setDebugLine highlights the paused line (1-based), or clears it with 0. */
   setDebugLine(t, n = 1) {
-    this.view.dispatch({ effects: va.of(t >= 1 ? { line: t, col: n } : null) });
+    this.view.dispatch({ effects: pa.of(t >= 1 ? { line: t, col: n } : null) });
   }
   undo() {
     Li(this.view), this.view.focus();
@@ -583,7 +583,7 @@ function Rl(e) {
   }
   return c(), u(), s(), n;
 }
-function zt(e) {
+function Dt(e) {
   const t = e.split("```");
   let n = "";
   for (let a = 0; a < t.length; a++)
@@ -615,12 +615,12 @@ function zt(e) {
       n += Rl(t[a]);
   return n;
 }
-function la(e) {
-  return e.length ? e.map((t) => (t.kind === "root" ? "" : `<h4>${it(t.title || t.kind)}</h4>`) + zt(t.content)).join(`
+function ia(e) {
+  return e.length ? e.map((t) => (t.kind === "root" ? "" : `<h4>${it(t.title || t.kind)}</h4>`) + Dt(t.content)).join(`
 `) : '<p class="text-medium-emphasis">No documentation comments in this file.</p>';
 }
 const Vl = ["png", "jpg", "jpeg", "gif", "webp", "svg", "avif", "bmp", "ico"];
-function Ca(e) {
+function ha(e) {
   const t = /\.([^./]+)$/.exec(e.toLowerCase());
   switch (t == null ? void 0 : t[1]) {
     case "html":
@@ -637,20 +637,20 @@ function Ca(e) {
       return t && Vl.includes(t[1]) ? "image" : "none";
   }
 }
-const Ne = (e) => Ca(e) === "image", Tl = '<p class="text-medium-emphasis">No documentation for this kind of file.</p>';
+const Ne = (e) => ha(e) === "image", Tl = '<p class="text-medium-emphasis">No documentation for this kind of file.</p>';
 function Ll(e, t) {
   switch (e) {
     case "html":
       return t;
     case "markdown":
-      return zt(t);
+      return Dt(t);
     case "image":
       return "";
     default:
       return Tl;
   }
 }
-function Sa(e) {
+function Ca(e) {
   return Array.from(e ?? []).map((t) => ({
     path: t.webkitRelativePath || t.name,
     file: t
@@ -663,17 +663,17 @@ async function Yl(e) {
     const l = (a = o.webkitGetAsEntry) == null ? void 0 : a.call(o);
     l && t.push(l);
   }
-  if (!t.length) return Sa(e.files);
+  if (!t.length) return Ca(e.files);
   const n = [];
-  return await Promise.all(t.map((o) => xa(o, "", n))), n;
+  return await Promise.all(t.map((o) => Sa(o, "", n))), n;
 }
-async function xa(e, t, n) {
+async function Sa(e, t, n) {
   if (e.isFile) {
     n.push({ path: t + e.name, file: await Xl(e) });
     return;
   }
   const a = await Ol(e);
-  await Promise.all(a.map((o) => xa(o, t + e.name + "/", n)));
+  await Promise.all(a.map((o) => Sa(o, t + e.name + "/", n)));
 }
 function Fl(e) {
   if (e.includes(0)) return !1;
@@ -688,11 +688,11 @@ function Ul(e) {
   for (let n = 0; n < e.length; n += 32768) t += String.fromCharCode(...e.subarray(n, n + 32768));
   return btoa(t);
 }
-function ya(e, t) {
+function xa(e, t) {
   return Fl(t) ? { path: e, content: new TextDecoder().decode(t) } : { path: e, content: "", bytes: Ul(t) };
 }
-async function na(e, t) {
-  return ya(e, new Uint8Array(await t.arrayBuffer()));
+async function la(e, t) {
+  return xa(e, new Uint8Array(await t.arrayBuffer()));
 }
 async function Jl(e) {
   const t = new Uint8Array(await e.arrayBuffer());
@@ -777,7 +777,7 @@ class $l {
     return typeof n == "function" ? n : void 0;
   }
 }
-const q = Symbol("gad-ide-controller"), ba = Symbol("gad-ide-git-commit"), en = /* @__PURE__ */ new Set(["write", "mkfile", "mkdir", "del", "rename", "upload", "fetchUrl"]);
+const q = Symbol("gad-ide-controller"), ya = Symbol("gad-ide-git-commit"), en = /* @__PURE__ */ new Set(["write", "mkfile", "mkdir", "del", "rename", "upload", "fetchUrl"]);
 function tn(e, t) {
   return new Proxy(e, {
     get(n, a, o) {
@@ -793,13 +793,13 @@ function an(e, t, n, a = {}) {
   const o = f(0), l = tn(e, () => o.value++), r = a.onReset, c = () => {
     var d;
     return ((d = a.getWords) == null ? void 0 : d.call(a)) ?? Q;
-  }, u = b(() => {
+  }, u = P(() => {
     var d;
     return ((d = a.getReadonly) == null ? void 0 : d.call(a)) ?? !1;
-  }), s = (d) => b(() => {
+  }), s = (d) => P(() => {
     var I;
     return !u.value && (((I = t.actions) == null ? void 0 : I[d]) ?? !0);
-  }), m = s("create"), h = s("edit"), C = s("rename"), M = s("move"), W = s("delete"), D = b(() => s("import").value && !!l.upload), Z = new $l(a.fileTypes), B = (d) => Z.iconFor(d), E = b(() => {
+  }), m = s("create"), h = s("edit"), C = s("rename"), M = s("move"), W = s("delete"), D = P(() => s("import").value && !!l.upload), Z = new $l(a.fileTypes), B = (d) => Z.iconFor(d), E = P(() => {
     const d = /* @__PURE__ */ new Set(), I = (S) => {
       for (const z of (S == null ? void 0 : S.children) ?? [])
         z.dir ? I(z) : d.add(z.path);
@@ -809,10 +809,10 @@ function an(e, t, n, a = {}) {
   function w(d) {
     return E.value.has(d);
   }
-  const p = $e(null), y = Ce(/* @__PURE__ */ new Set()), G = f([]), V = f(-1), R = b(() => {
+  const p = $e(null), b = Ce(/* @__PURE__ */ new Set()), G = f([]), V = f(-1), R = P(() => {
     var d;
     return ((d = G.value[V.value]) == null ? void 0 : d.path) ?? "";
-  }), F = b({
+  }), F = P({
     get: () => {
       var d;
       return ((d = G.value[V.value]) == null ? void 0 : d.content) ?? "";
@@ -821,17 +821,17 @@ function an(e, t, n, a = {}) {
       const I = G.value[V.value];
       I && (I.content = d);
     }
-  }), te = b(() => {
+  }), te = P(() => {
     const d = [], I = (S, z) => {
       for (const T of S.children ?? [])
-        d.push({ node: T, depth: z }), T.dir && y.has(T.path) && I(T, z + 1);
+        d.push({ node: T, depth: z }), T.dir && b.has(T.path) && I(T, z + 1);
     };
     return p.value && I(p.value, 0), d;
   }), le = f(!1);
   async function U() {
     p.value = await l.tree(le.value);
     const d = R.value.split("/");
-    for (let I = 1; I < d.length; I++) y.add(d.slice(0, I).join("/"));
+    for (let I = 1; I < d.length; I++) b.add(d.slice(0, I).join("/"));
   }
   async function nt() {
     le.value = !le.value, await U();
@@ -856,12 +856,12 @@ function an(e, t, n, a = {}) {
     d < 0 || d >= G.value.length || (G.value.splice(d, 1), V.value >= G.value.length ? V.value = G.value.length - 1 : V.value > d && V.value--);
   }
   function ne(d) {
-    y.has(d) ? y.delete(d) : y.add(d);
+    b.has(d) ? b.delete(d) : b.add(d);
   }
   function Te(d) {
-    return y.has(d);
+    return b.has(d);
   }
-  const je = b(() => {
+  const je = P(() => {
     var d;
     return ((d = a.getAutosave) == null ? void 0 : d.call(a)) ?? !1;
   });
@@ -955,7 +955,7 @@ ${c().toDir}: ${T(I)}`)) return;
     const d = v(p.value);
     d && await ae(d);
   }
-  const Ta = b(() => !!r);
+  const Ta = P(() => !!r);
   async function It(d, I) {
     if (!d.length) return;
     const S = (I ?? g().replace(/\/$/, "")).replace(/\/$/, ""), z = S ? S + "/" : "", T = d.map((X) => ({ ...X, path: z + X.path }));
@@ -964,11 +964,11 @@ ${c().toDir}: ${T(I)}`)) return;
       for (const X of T) X.archive || await l.upload([X]);
     else for (const X of T) !X.archive && !X.bytes && await l.write(X.path, X.content);
     await U();
-    const $ = T.find((X) => !X.archive);
-    $ && await ae($.path);
+    const ee = T.find((X) => !X.archive);
+    ee && await ae(ee.path);
   }
   const La = f(!1), be = f(0);
-  function Nt(d) {
+  function Et(d) {
     const I = d.toLowerCase();
     if (I.endsWith(".zip")) return "zip";
     if (I.endsWith(".tar.gz") || I.endsWith(".tgz")) return "tar.gz";
@@ -978,8 +978,8 @@ ${c().toDir}: ${T(I)}`)) return;
     if (be.value = 0, D.value && !a.onUpload) {
       be.value = -1;
       try {
-        const z = decodeURIComponent(new URL(d, location.href).pathname.split("/").pop() || "download"), T = S.replace(/\/$/, ""), $ = (T ? T + "/" : "") + z;
-        await l.fetchUrl(d, $), await U(), await ae($);
+        const z = decodeURIComponent(new URL(d, location.href).pathname.split("/").pop() || "download"), T = S.replace(/\/$/, ""), ee = (T ? T + "/" : "") + z;
+        await l.fetchUrl(d, ee), await U(), await ae(ee);
       } finally {
         be.value = 0;
       }
@@ -988,23 +988,23 @@ ${c().toDir}: ${T(I)}`)) return;
     try {
       const z = await fetch(d);
       if (!z.ok) throw new Error(`${d}: HTTP ${z.status}`);
-      const T = await Ql(z, (Ge) => be.value = Ge), $ = decodeURIComponent(new URL(d, location.href).pathname.split("/").pop() || "download"), X = Nt($);
+      const T = await Ql(z, (Ge) => be.value = Ge), ee = decodeURIComponent(new URL(d, location.href).pathname.split("/").pop() || "download"), X = Et(ee);
       if (I && X) {
         let Ge = "";
         for (let yt = 0; yt < T.length; yt++) Ge += String.fromCharCode(T[yt]);
-        await It([{ path: $, content: "", archive: X, bytes: btoa(Ge) }], S);
+        await It([{ path: ee, content: "", archive: X, bytes: btoa(Ge) }], S);
       } else
-        await It([ya($, T)], S);
+        await It([xa(ee, T)], S);
     } finally {
       be.value = 0;
     }
   }
   const gt = (d) => {
-    const I = ha(d);
+    const I = fa(d);
     return I === "gadx" ? "gadx" : I === "gadt" ? "gadTemplate" : "gad";
-  }, Fa = (d, I) => l.diagnose(d, I), oe = f(!1), Ye = f(null), Wt = () => ({ source: F.value, path: R.value, args: [] });
-  async function wt(d) {
-    const I = d ?? Wt();
+  }, Fa = (d, I) => l.diagnose(d, I), oe = f(!1), Ye = f(null), Nt = () => ({ source: F.value, path: R.value, args: [] });
+  async function Wt(d) {
+    const I = d ?? Nt();
     oe.value = !0;
     try {
       Ye.value = await l.run({
@@ -1035,14 +1035,14 @@ ${c().toDir}: ${T(I)}`)) return;
     const d = G.value[V.value];
     !d || Ne(d.path) || !h.value || (await l.write(d.path, d.content), d.saved = d.content);
   }
-  async function Rt(d) {
+  async function wt(d) {
     const I = G.value.find((z) => z.path === d);
     if (!I || I.content !== I.saved || Ne(d)) return;
     const S = (await l.read(d)).content;
     I.content === I.saved && (I.content = S, I.saved = S);
   }
   async function Qa() {
-    await U(), await Promise.all(G.value.map((d) => Rt(d.path).catch(() => {
+    await U(), await Promise.all(G.value.map((d) => wt(d.path).catch(() => {
     }))), o.value++;
   }
   async function Oa() {
@@ -1069,22 +1069,22 @@ ${c().toDir}: ${T(I)}`)) return;
     var d;
     (d = mt.value) == null || d.redo();
   }
-  const Vt = f(""), ei = b(() => Ne(R.value)), vt = f(0), ti = (d) => l.rawUrl ? l.rawUrl(d) + (vt.value ? "&v=" + vt.value : "") : "", Tt = f("none");
-  let Lt = 0;
-  async function Yt() {
-    const d = ++Lt, I = Ca(R.value);
+  const Rt = f(""), ei = P(() => Ne(R.value)), vt = f(0), ti = (d) => l.rawUrl ? l.rawUrl(d) + (vt.value ? "&v=" + vt.value : "") : "", Vt = f("none");
+  let Tt = 0;
+  async function Lt() {
+    const d = ++Tt, I = ha(R.value);
     let S;
     if (I === "gad" && F.value.trim()) {
       const z = await l.doc(F.value);
-      S = la(z);
-    } else I === "gad" ? S = la([]) : S = Ll(I, F.value);
-    d === Lt && (Tt.value = I, Vt.value = S);
+      S = ia(z);
+    } else I === "gad" ? S = ia([]) : S = Ll(I, F.value);
+    d === Tt && (Vt.value = I, Rt.value = S);
   }
   const me = f(null), pe = f(null), ft = f(""), ht = Ce({}), Pe = Ce({});
   function he(d) {
     return d && ht[d] || [];
   }
-  function Ft(d) {
+  function Yt(d) {
     return d && Pe[d] || {};
   }
   function ai() {
@@ -1093,7 +1093,7 @@ ${c().toDir}: ${T(I)}`)) return;
     return d;
   }
   function Fe(d, I) {
-    const S = [...new Set(I)].sort((T, $) => T - $);
+    const S = [...new Set(I)].sort((T, ee) => T - ee);
     ht[d] = S;
     const z = Pe[d];
     if (z)
@@ -1106,49 +1106,49 @@ ${c().toDir}: ${T(I)}`)) return;
     Fe(d, he(d).filter((S) => S !== I));
   }
   function ni(d) {
-    const I = Ft(d);
+    const I = Yt(d);
     return he(d).map((S) => {
       var z, T;
       return { line: S, disabled: (z = I[S]) == null ? void 0 : z.disabled, condition: (T = I[S]) == null ? void 0 : T.condition };
     });
   }
-  const oi = b({
+  const oi = P({
     get: () => he(R.value),
     set: (d) => Fe(R.value, d)
   }), Ct = f({ line: 0, seq: 0 });
-  function Ut(d) {
+  function Ft(d) {
     Ct.value = { line: d, seq: Ct.value.seq + 1 };
   }
   async function di(d, I) {
-    d && d !== R.value && await ae(d), Ut(I);
+    d && d !== R.value && await ae(d), Ft(I);
   }
-  const Jt = f(null);
+  const Ut = f(null);
   function ri(d, I) {
-    Jt.value = { path: d, line: I };
+    Ut.value = { path: d, line: I };
   }
-  const si = b(() => {
+  const si = P(() => {
     var d;
     return ((d = pe.value) == null ? void 0 : d.state) === "stopped" ? pe.value.line ?? 0 : 0;
-  }), ui = b(() => {
+  }), ui = P(() => {
     var d;
     return ((d = pe.value) == null ? void 0 : d.column) ?? 1;
-  }), ci = b(() => {
+  }), ci = P(() => {
     var d;
     return ((d = pe.value) == null ? void 0 : d.state) === "stopped";
-  }), Ii = b(() => {
+  }), Ii = P(() => {
     var I;
     const d = /* @__PURE__ */ new Map();
     for (const S of ((I = pe.value) == null ? void 0 : I.locals) ?? []) d.set(S.name, S);
     return d;
   }), gi = () => Ii.value;
-  function Xt(d) {
+  function Jt(d) {
     pe.value = d, d.output && (ft.value += d.output), d.state === "terminated" || d.state === "error" ? me.value = null : d.session && (me.value = d.session);
   }
-  async function Qt(d) {
-    const I = d ?? Wt();
+  async function Xt(d) {
+    const I = d ?? Nt();
     oe.value = !0, ft.value = "", pe.value = null, Ye.value = null;
     try {
-      Xt(
+      Jt(
         await l.dbgStart({
           source: I.source,
           path: I.path,
@@ -1167,17 +1167,17 @@ ${c().toDir}: ${T(I)}`)) return;
     if (me.value) {
       oe.value = !0;
       try {
-        Xt(await l.dbgCmd(me.value, d));
+        Jt(await l.dbgCmd(me.value, d));
       } finally {
         oe.value = !1;
       }
     }
   }
-  const St = f(""), Ot = f("");
+  const St = f(""), Qt = f("");
   async function pi() {
     if (!me.value || !St.value.trim()) return;
     const d = await l.dbgEval(me.value, St.value, !0);
-    Ot.value = d.ok ? d.value ?? "" : "error: " + (d.error ?? "");
+    Qt.value = d.ok ? d.value ?? "" : "error: " + (d.error ?? "");
   }
   const vi = async (d) => {
     const I = await l.inspect({
@@ -1185,28 +1185,28 @@ ${c().toDir}: ${T(I)}`)) return;
       session: me.value ?? void 0,
       source: F.value,
       path: R.value,
-      sourceType: _t.value
+      sourceType: Ot.value
     });
     return I.ok ? I.inspect ?? null : null;
-  }, _t = b(() => gt(R.value)), Ue = b(() => {
+  }, Ot = P(() => gt(R.value)), Ue = P(() => {
     var d;
     return ((d = a.getRunProfiles) == null ? void 0 : d.call(a)) ?? [];
-  }), Je = b(() => {
+  }), Je = P(() => {
     var d;
     return ((d = a.getRunMode) == null ? void 0 : d.call(a)) ?? "debug";
-  }), He = f(null), fi = f(!1), xt = b(() => Ue.value.find((d) => d.name === He.value) ?? null), hi = b(() => {
+  }), He = f(null), fi = f(!1), xt = P(() => Ue.value.find((d) => d.name === He.value) ?? null), hi = P(() => {
     var d;
     return ((d = xt.value) == null ? void 0 : d.name) ?? c().currentFile;
-  }), Ci = b(() => Je.value === "run" || Je.value === "debug"), Si = b(() => Je.value === "debug");
-  async function Kt() {
+  }), Ci = P(() => Je.value === "run" || Je.value === "debug"), Si = P(() => Je.value === "debug");
+  async function _t() {
     const d = xt.value;
     return d ? { source: d.path === R.value ? F.value : (await l.read(d.path)).content, path: d.path, args: d.args, tagEncode: d.tagEncode } : { source: F.value, path: R.value, args: [] };
   }
   async function xi() {
-    await wt(await Kt());
+    await Wt(await _t());
   }
   async function yi() {
-    await Qt(await Kt());
+    await Xt(await _t());
   }
   function bi(d) {
     var I;
@@ -1216,9 +1216,9 @@ ${c().toDir}: ${T(I)}`)) return;
     var I;
     (I = a.emitRunProfiles) == null || I.call(a, Ue.value.filter((S) => S.name !== d)), He.value === d && (He.value = null);
   }
-  const qt = f(0);
+  const Kt = f(0);
   function Gi() {
-    Yt(), qt.value++;
+    Lt(), Kt.value++;
   }
   const Zi = f(!1);
   async function Ai() {
@@ -1230,7 +1230,7 @@ ${c().toDir}: ${T(I)}`)) return;
     api: l,
     dark: n,
     writes: o,
-    refreshFile: Rt,
+    refreshFile: wt,
     filesChanged: Qa,
     workspace: t,
     // tree
@@ -1247,7 +1247,7 @@ ${c().toDir}: ${T(I)}`)) return;
     closeTab: Be,
     isDirty: ot,
     autosave: je,
-    tabNameMax: b(() => {
+    tabNameMax: P(() => {
       var d;
       return ((d = a.getTabNameMax) == null ? void 0 : d.call(a)) ?? 25;
     }),
@@ -1263,11 +1263,11 @@ ${c().toDir}: ${T(I)}`)) return;
     urlDialog: La,
     uploadProgress: be,
     pathExists: w,
-    archiveKind: Nt,
+    archiveKind: Et,
     readonly: u,
     fileTypes: Z,
     iconFor: B,
-    canUpload: b(() => (!!a.onUpload || D.value) && !u.value),
+    canUpload: P(() => (!!a.onUpload || D.value) && !u.value),
     canCreate: m,
     canRename: C,
     canMove: M,
@@ -1277,7 +1277,7 @@ ${c().toDir}: ${T(I)}`)) return;
     moveReq: ut,
     dropMove: Ra,
     // an archive is extracted only by a host's onUpload
-    canExtract: b(() => !!a.onUpload),
+    canExtract: P(() => !!a.onUpload),
     canEdit: h,
     promptReq: k,
     confirmReq: j,
@@ -1285,11 +1285,11 @@ ${c().toDir}: ${T(I)}`)) return;
     // run/format/doc
     busy: oe,
     runRes: Ye,
-    run: wt,
+    run: Wt,
     format: Ua,
-    docHtml: Vt,
-    docKind: Tt,
-    refreshDoc: Yt,
+    docHtml: Rt,
+    docKind: Vt,
+    refreshDoc: Lt,
     isImage: ei,
     imageUrl: ti,
     // editor actions
@@ -1315,7 +1315,7 @@ ${c().toDir}: ${T(I)}`)) return;
     debugActive: yi,
     addProfile: bi,
     deleteProfile: Pi,
-    docRequest: qt,
+    docRequest: Kt,
     requestDocs: Gi,
     settingsOpen: Zi,
     // debug
@@ -1327,29 +1327,29 @@ ${c().toDir}: ${T(I)}`)) return;
     debugColumn: ui,
     stopped: ci,
     getLocals: gi,
-    debugStart: Qt,
+    debugStart: Xt,
     debugCmd: mi,
     evalExpr: St,
-    evalOut: Ot,
+    evalOut: Qt,
     doEval: pi,
     inspectFn: vi,
-    dialect: _t,
+    dialect: Ot,
     // breakpoints
     bpFor: he,
-    bpMetaFor: Ft,
+    bpMetaFor: Yt,
     allBreakpoints: ai,
     setFileBreakpoints: Fe,
     setBpMeta: ii,
     removeBreakpoint: li,
     gotoTarget: Ct,
-    goto: Ut,
+    goto: Ft,
     gotoFileLine: di,
-    bpDialog: Jt,
+    bpDialog: Ut,
     openBpCondition: ri,
     init: Ai
   };
 }
-const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln = Sl, ce = ll, oa = ul, ee = pl, Ga = Il, qe = gl, nn = ml, Za = cl, on = xl, Ie = sl, Aa = vl, Ae = al, Ma = tl, K = il, dn = hl, _e = Cl, ka = /* @__PURE__ */ H({
+const y = el, Ve = $i, ba = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln = Sl, ce = ll, na = ul, $ = pl, Pa = Il, qe = gl, nn = ml, Ga = cl, on = xl, Ie = sl, Za = vl, Ae = al, Aa = tl, K = il, dn = hl, _e = Cl, Ma = /* @__PURE__ */ H({
   name: "DirRow",
   props: {
     node: {
@@ -1380,14 +1380,14 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
           paddingLeft: 6 + e.depth * 14 + "px"
         },
         onClick: () => e.onSelect(e.node.path)
-      }, [i(ee, {
+      }, [i($, {
         size: "14",
         class: "mr-1"
       }, {
         default: () => [x("mdi-folder-outline")]
       }), i("span", {
         class: "pnl-ellipsis"
-      }, [e.node.name])]), t.map((n) => i(ka, {
+      }, [e.node.name])]), t.map((n) => i(Ma, {
         key: n.path,
         node: n,
         selected: e.selected,
@@ -1396,7 +1396,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
       }, null))]);
     };
   }
-}), Ht = /* @__PURE__ */ H({
+}), zt = /* @__PURE__ */ H({
   name: "DirTree",
   props: {
     root: {
@@ -1422,12 +1422,12 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
           "dirtree-row--active": e.selected === ""
         }],
         onClick: () => e.onSelect("")
-      }, [i(ee, {
+      }, [i($, {
         size: "14",
         class: "mr-1"
       }, {
         default: () => [x("mdi-folder-home-outline")]
-      }), i("span", null, [x("/ (root)")])]), (((t = e.root) == null ? void 0 : t.children) ?? []).filter((n) => n.dir).map((n) => i(ka, {
+      }), i("span", null, [x("/ (root)")])]), (((t = e.root) == null ? void 0 : t.children) ?? []).filter((n) => n.dir).map((n) => i(Ma, {
         key: n.path,
         node: n,
         selected: e.selected,
@@ -1436,7 +1436,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
       }, null))]);
     };
   }
-}), rn = (e) => e.slice(e.lastIndexOf("/") + 1), da = (e, t) => e ? e + "/" + t : t, sn = /* @__PURE__ */ H({
+}), rn = (e) => e.slice(e.lastIndexOf("/") + 1), oa = (e, t) => e ? e + "/" + t : t, sn = /* @__PURE__ */ H({
   name: "UploadReviewDialog",
   props: {
     modelValue: {
@@ -1459,11 +1459,11 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
   setup(e, {
     emit: t
   }) {
-    const n = N(q), a = N(O, b(() => Q)), o = f(""), l = f(""), r = f(!0), c = f(!1), u = f(!1), s = f(!1), m = b(() => e.raw.length === 1), h = b(() => m.value ? n.archiveKind(l.value) : void 0);
+    const n = N(q), a = N(O, P(() => Q)), o = f(""), l = f(""), r = f(!0), c = f(!1), u = f(!1), s = f(!1), m = P(() => e.raw.length === 1), h = P(() => m.value ? n.archiveKind(l.value) : void 0);
     Y(() => e.modelValue, (Z) => {
       Z && (o.value = e.initialDir, l.value = m.value ? rn(e.raw[0].path) : "", r.value = !0, c.value = !1, u.value = !1);
     });
-    const C = b(() => m.value ? h.value && r.value ? [] : [da(o.value, l.value)] : e.raw.map((Z) => da(o.value, Z.path))), M = b(() => C.value.filter((Z) => n.pathExists(Z))), W = b(() => M.value.length > 0 && !c.value);
+    const C = P(() => m.value ? h.value && r.value ? [] : [oa(o.value, l.value)] : e.raw.map((Z) => oa(o.value, Z.path))), M = P(() => C.value.filter((Z) => n.pathExists(Z))), W = P(() => M.value.length > 0 && !c.value);
     async function D() {
       s.value = !0;
       try {
@@ -1473,7 +1473,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
           content: "",
           archive: h.value,
           bytes: await Jl(e.raw[0].file)
-        }] : m.value ? Z = [await na(l.value, e.raw[0].file)] : Z = await Promise.all(e.raw.map((B) => na(B.path, B.file))), t("confirm", Z, o.value), t("update:modelValue", !1);
+        }] : m.value ? Z = [await la(l.value, e.raw[0].file)] : Z = await Promise.all(e.raw.map((B) => la(B.path, B.file))), t("confirm", Z, o.value), t("update:modelValue", !1);
       } finally {
         s.value = !1;
       }
@@ -1506,7 +1506,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
             key: Z.path
           }, [Z.path])), e.raw.length > 6 && i("div", {
             class: "text-medium-emphasis"
-          }, [x("…and "), e.raw.length - 6, x(" more")])]), m.value && h.value && i(Aa, A({
+          }, [x("…and "), e.raw.length - 6, x(" more")])]), m.value && h.value && i(Za, A({
             modelValue: r.value
           }, {
             "onUpdate:modelValue": (Z) => r.value = !!Z
@@ -1529,7 +1529,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
             readonly: !0,
             hideDetails: !0,
             onClick: () => u.value = !u.value
-          }, null), i(P, {
+          }, null), i(y, {
             size: "small",
             variant: "text",
             icon: "mdi-folder-search-outline",
@@ -1537,7 +1537,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
             onClick: () => u.value = !u.value
           }, null)]), u.value && i("div", {
             class: "dirtree-box mt-1"
-          }, [i(Ht, {
+          }, [i(zt, {
             root: n.tree.value,
             selected: o.value,
             onSelect: (Z) => {
@@ -1555,11 +1555,11 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
             class: "mt-2"
           }), null)]
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => t("update:modelValue", !1)
           }, {
             default: () => [a.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             loading: s.value,
             disabled: W.value || m.value && !l.value.trim(),
@@ -1572,7 +1572,7 @@ const P = el, Ve = $i, Pa = yl, de = nl, re = rl, se = dl, ue = ol, Ze = fl, ln 
     });
   }
 }), un = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogICAgPGRlZnM+CiAgICAgICAgPHN0eWxlPgogICAgICAgICAgICAuYmFzZS1kYXJrICB7IGZpbGw6ICMwRDFCMkE7IH0gLyogQ29udG9ybm9zIGdyb3Nzb3MgcGFyYSBnYXJhbnRpciBjb250cmFzdGUgKi8KICAgICAgICAgICAgLmZ1ci1vcmFuZ2UgeyBmaWxsOiAjRDk3NzA2OyB9IC8qIFBlbGUgcHJpbmNpcGFsIGRhIGdhemVsYSAqLwogICAgICAgICAgICAuZnVyLWxpZ2h0ICB7IGZpbGw6ICNGRUYzQzc7IH0gLyogRmFpeGEgY2VudHJhbCBlIG9yZWxoYXMgKi8KICAgICAgICAgICAgLmhvcm4tc2lsdmVyeyBmaWxsOiAjQkRDM0M3OyB9IC8qIENoaWZyZXMgY2xhcm9zIGUgdmlzw612ZWlzICovCiAgICAgICAgICAgIC5leWUtd2hpdGUgIHsgZmlsbDogI0ZGRkZGRjsgfSAvKiBPbGhvcyBncmFuZGVzIGVzdGlsbyBHbyAqLwogICAgICAgIDwvc3R5bGU+CiAgICA8L2RlZnM+CgogICAgPCEtLSBDSElGUkVTICh0b3BvLCB5PTApIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgY2xhc3M9ImJhc2UtZGFyayIgLz4KICAgIDxyZWN0IHg9IjUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8IS0tIE9SRUxIQVMgTEFURVJBSVMgLS0+CiAgICA8cmVjdCB4PSIxIiB5PSI1IiB3aWR0aD0iMyIgaGVpZ2h0PSIyIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPHJlY3QgeD0iMTIiIHk9IjUiIHdpZHRoPSIzIiBoZWlnaHQ9IjIiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBDQUJFw4dBIEFGVU5JTEFEQSBQQVJBIEJBSVhPIChmb2NpbmhvIGRlIGdhemVsYSwgeT00IC0+IDE2KSAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBjbGFzcz0iYmFzZS1kYXJrIiAvPiAgPCEtLSB0b3BvIGxhcmdvIChvbGhvcykgLS0+CiAgICA8cmVjdCB4PSI0IiB5PSIxMSIgd2lkdGg9IjgiIGhlaWdodD0iMiIgY2xhc3M9ImJhc2UtZGFyayIgLz4gIDwhLS0gYWZ1bmlsYSAxIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMTMiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+ICA8IS0tIGZvY2luaG8gLS0+CgogICAgPHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjYiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI2IiB5PSIxMyIgd2lkdGg9IjQiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBMSVNUUkEgRkFDSUFMIENFTlRSQUwgLS0+CiAgICA8cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxMCIgY2xhc3M9ImZ1ci1saWdodCIgLz4KICAgIDxyZWN0IHg9IjciIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiA8IS0tIE5hcml6IC0tPgoKICAgIDwhLS0gT0xIT1MgR0lHQU5URVMgKEVzdGlsbyBNYXNjb3RlIGRvIEdvKSAtLT4KICAgIDwhLS0gT2xobyBFc3F1ZXJkbyAtLT4KICAgIDxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBjbGFzcz0iZXllLXdoaXRlIiAvPgogICAgPHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+CgogICAgPCEtLSBPbGhvIERpcmVpdG8gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGNsYXNzPSJleWUtd2hpdGUiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+Cjwvc3ZnPgo=", cn = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogICAgPGRlZnM+CiAgICAgICAgPHN0eWxlPgogICAgICAgICAgICAuYmFzZS1kYXJrICB7IGZpbGw6ICMwRDFCMkE7IH0gLyogQ29udG9ybm9zIGdyb3Nzb3MgcGFyYSBnYXJhbnRpciBjb250cmFzdGUgKi8KICAgICAgICAgICAgLmZ1ci1vcmFuZ2UgeyBmaWxsOiAjMDZCNkQ0OyB9IC8qIFBlbGUgcHJpbmNpcGFsIGRhIGdhemVsYSAqLwogICAgICAgICAgICAuZnVyLWxpZ2h0ICB7IGZpbGw6ICNFMEY3RkE7IH0gLyogRmFpeGEgY2VudHJhbCBlIG9yZWxoYXMgKi8KICAgICAgICAgICAgLmhvcm4tc2lsdmVyeyBmaWxsOiAjQkRDM0M3OyB9IC8qIENoaWZyZXMgY2xhcm9zIGUgdmlzw612ZWlzICovCiAgICAgICAgICAgIC5leWUtd2hpdGUgIHsgZmlsbDogI0ZGRkZGRjsgfSAvKiBPbGhvcyBncmFuZGVzIGVzdGlsbyBHbyAqLwogICAgICAgICAgICAuYmFkZ2UtcmVkICAgeyBmaWxsOiAjRTUzOTM1OyB9IC8qIEdBRFQvR0FEWCBiYWRnZSBnbHlwaCAqLwogICAgICAgICAgICAuYmFkZ2Utd2hpdGUgeyBmaWxsOiAjRkZGRkZGOyB9IC8qIEdBRFQvR0FEWCBiYWRnZSBvdXRsaW5lL2dhcCAqLwogICAgICAgIDwvc3R5bGU+CiAgICA8L2RlZnM+CgogICAgPCEtLSBDSElGUkVTICh0b3BvLCB5PTApIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgY2xhc3M9ImJhc2UtZGFyayIgLz4KICAgIDxyZWN0IHg9IjUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8IS0tIE9SRUxIQVMgTEFURVJBSVMgLS0+CiAgICA8cmVjdCB4PSIxIiB5PSI1IiB3aWR0aD0iMyIgaGVpZ2h0PSIyIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPHJlY3QgeD0iMTIiIHk9IjUiIHdpZHRoPSIzIiBoZWlnaHQ9IjIiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBDQUJFw4dBIEFGVU5JTEFEQSBQQVJBIEJBSVhPIChmb2NpbmhvIGRlIGdhemVsYSwgeT00IC0+IDE2KSAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBjbGFzcz0iYmFzZS1kYXJrIiAvPiAgPCEtLSB0b3BvIGxhcmdvIChvbGhvcykgLS0+CiAgICA8cmVjdCB4PSI0IiB5PSIxMSIgd2lkdGg9IjgiIGhlaWdodD0iMiIgY2xhc3M9ImJhc2UtZGFyayIgLz4gIDwhLS0gYWZ1bmlsYSAxIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMTMiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+ICA8IS0tIGZvY2luaG8gLS0+CgogICAgPHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjYiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI2IiB5PSIxMyIgd2lkdGg9IjQiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBMSVNUUkEgRkFDSUFMIENFTlRSQUwgLS0+CiAgICA8cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxMCIgY2xhc3M9ImZ1ci1saWdodCIgLz4KICAgIDxyZWN0IHg9IjciIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiA8IS0tIE5hcml6IC0tPgoKICAgIDwhLS0gT0xIT1MgR0lHQU5URVMgKEVzdGlsbyBNYXNjb3RlIGRvIEdvKSAtLT4KICAgIDwhLS0gT2xobyBFc3F1ZXJkbyAtLT4KICAgIDxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBjbGFzcz0iZXllLXdoaXRlIiAvPgogICAgPHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+CgogICAgPCEtLSBPbGhvIERpcmVpdG8gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGNsYXNzPSJleWUtd2hpdGUiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+CiAgPCEtLSBHQURUICh0ZW1wbGF0ZSkgYmFkZ2U6IHJlZCAieyIgKyB3aGl0ZSBib3JkZXIvZ2FwICgxcHg7IDJweCBsZWZ0KSwgYm90dG9tLXJpZ2h0LiAtLT4KICA8cmVjdCB4PSIxMiIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxMSIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjEzIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxNCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxNSIgeT0iMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjE0IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjEzIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxMSIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjExIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgPHJlY3QgeD0iMTEiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogIDxyZWN0IHg9IjExIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxNSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogIDxyZWN0IHg9IjEyIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogIDxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogIDxyZWN0IHg9IjEzIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgPHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICA8cmVjdCB4PSIxNCIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogIDxyZWN0IHg9IjEzIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+Cjwvc3ZnPgo=", In = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogICAgPGRlZnM+CiAgICAgICAgPHN0eWxlPgogICAgICAgICAgICAuYmFzZS1kYXJrICB7IGZpbGw6ICMwRDFCMkE7IH0gLyogQ29udG9ybm9zIGdyb3Nzb3MgcGFyYSBnYXJhbnRpciBjb250cmFzdGUgKi8KICAgICAgICAgICAgLmZ1ci1vcmFuZ2UgeyBmaWxsOiAjMDZCNkQ0OyB9IC8qIFBlbGUgcHJpbmNpcGFsIGRhIGdhemVsYSAqLwogICAgICAgICAgICAuZnVyLWxpZ2h0ICB7IGZpbGw6ICNFMEY3RkE7IH0gLyogRmFpeGEgY2VudHJhbCBlIG9yZWxoYXMgKi8KICAgICAgICAgICAgLmhvcm4tc2lsdmVyeyBmaWxsOiAjQkRDM0M3OyB9IC8qIENoaWZyZXMgY2xhcm9zIGUgdmlzw612ZWlzICovCiAgICAgICAgICAgIC5leWUtd2hpdGUgIHsgZmlsbDogI0ZGRkZGRjsgfSAvKiBPbGhvcyBncmFuZGVzIGVzdGlsbyBHbyAqLwogICAgICAgICAgICAuYmFkZ2UtcmVkICAgeyBmaWxsOiAjRTUzOTM1OyB9IC8qIEdBRFQvR0FEWCBiYWRnZSBnbHlwaCAqLwogICAgICAgICAgICAuYmFkZ2Utd2hpdGUgeyBmaWxsOiAjRkZGRkZGOyB9IC8qIEdBRFQvR0FEWCBiYWRnZSBvdXRsaW5lL2dhcCAqLwogICAgICAgIDwvc3R5bGU+CiAgICA8L2RlZnM+CgogICAgPCEtLSBDSElGUkVTICh0b3BvLCB5PTApIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgY2xhc3M9ImJhc2UtZGFyayIgLz4KICAgIDxyZWN0IHg9IjUiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiIGNsYXNzPSJob3JuLXNpbHZlciIgLz4KCiAgICA8IS0tIE9SRUxIQVMgTEFURVJBSVMgLS0+CiAgICA8cmVjdCB4PSIxIiB5PSI1IiB3aWR0aD0iMyIgaGVpZ2h0PSIyIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPHJlY3QgeD0iMTIiIHk9IjUiIHdpZHRoPSIzIiBoZWlnaHQ9IjIiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBDQUJFw4dBIEFGVU5JTEFEQSBQQVJBIEJBSVhPIChmb2NpbmhvIGRlIGdhemVsYSwgeT00IC0+IDE2KSAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBjbGFzcz0iYmFzZS1kYXJrIiAvPiAgPCEtLSB0b3BvIGxhcmdvIChvbGhvcykgLS0+CiAgICA8cmVjdCB4PSI0IiB5PSIxMSIgd2lkdGg9IjgiIGhlaWdodD0iMiIgY2xhc3M9ImJhc2UtZGFyayIgLz4gIDwhLS0gYWZ1bmlsYSAxIC0tPgogICAgPHJlY3QgeD0iNSIgeT0iMTMiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+ICA8IS0tIGZvY2luaG8gLS0+CgogICAgPHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI1IiB5PSIxMSIgd2lkdGg9IjYiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CiAgICA8cmVjdCB4PSI2IiB5PSIxMyIgd2lkdGg9IjQiIGhlaWdodD0iMiIgY2xhc3M9ImZ1ci1vcmFuZ2UiIC8+CgogICAgPCEtLSBMSVNUUkEgRkFDSUFMIENFTlRSQUwgLS0+CiAgICA8cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxMCIgY2xhc3M9ImZ1ci1saWdodCIgLz4KICAgIDxyZWN0IHg9IjciIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiA8IS0tIE5hcml6IC0tPgoKICAgIDwhLS0gT0xIT1MgR0lHQU5URVMgKEVzdGlsbyBNYXNjb3RlIGRvIEdvKSAtLT4KICAgIDwhLS0gT2xobyBFc3F1ZXJkbyAtLT4KICAgIDxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBjbGFzcz0iZXllLXdoaXRlIiAvPgogICAgPHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+CgogICAgPCEtLSBPbGhvIERpcmVpdG8gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iMTAiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGNsYXNzPSJleWUtd2hpdGUiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhc2UtZGFyayIgLz4gPCEtLSBQdXBpbGEgLS0+CiAgICA8IS0tIEdBRFggKHB1ZykgYmFkZ2U6IDFweCByZWQgQCArIDFweCB3aGl0ZSBib3JkZXIvZ2FwLCBib3R0b20tcmlnaHQuIC0tPgogICAgPHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTEiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTEiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTEiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEzIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEzIiB5PSIxNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjE1IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjE1IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTUiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjE1IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTUiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2Utd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFkZ2UtcmVkIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYWRnZS1yZWQiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9ImJhZGdlLXJlZCIvPgo8L3N2Zz4K", gn = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogICAgPGRlZnM+CiAgICAgICAgPHN0eWxlPgogICAgICAgICAgICAuYmFzZS1kYXJrICB7IGZpbGw6ICMwRDFCMkE7IH0gLyogQ29udG9ybm9zIGdyb3Nzb3MgcGFyYSBnYXJhbnRpciBjb250cmFzdGUgKi8KICAgICAgICAgICAgLmZ1ci1vcmFuZ2UgeyBmaWxsOiAjRDk3NzA2OyB9IC8qIFBlbGUgcHJpbmNpcGFsIGRhIGdhemVsYSAqLwogICAgICAgICAgICAuZnVyLWxpZ2h0ICB7IGZpbGw6ICNGRUYzQzc7IH0gLyogRmFpeGEgY2VudHJhbCBlIG9yZWxoYXMgKi8KICAgICAgICAgICAgLmhvcm4tc2lsdmVyeyBmaWxsOiAjQkRDM0M3OyB9IC8qIENoaWZyZXMgY2xhcm9zIGUgdmlzw612ZWlzICovCiAgICAgICAgICAgIC5leWUtd2hpdGUgIHsgZmlsbDogI0ZGRkZGRjsgfSAvKiBPbGhvcyBncmFuZGVzIGVzdGlsbyBHbyAqLwogICAgICAgICAgICAudGVzdC1yZWQgICB7IGZpbGw6ICNEQjU4NjA7IH0gLyogdGVzdCBiYWRnZSBsZWZ0ICovCiAgICAgICAgICAgIC50ZXN0LWdyZWVuIHsgZmlsbDogIzU5QTg2OTsgfSAvKiB0ZXN0IGJhZGdlIHJpZ2h0ICovCiAgICAgICAgICAgIC50ZXN0LXdoaXRlIHsgZmlsbDogI0ZGRkZGRjsgfSAvKiB0ZXN0IGJhZGdlIGRpYW1vbmQvZ2FwICovCiAgICAgICAgPC9zdHlsZT4KICAgIDwvZGVmcz4KCiAgICA8IS0tIENISUZSRVMgKHRvcG8sIHk9MCkgLS0+CiAgICA8cmVjdCB4PSI1IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBjbGFzcz0iYmFzZS1kYXJrIiAvPgogICAgPHJlY3QgeD0iNSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMyIgY2xhc3M9Imhvcm4tc2lsdmVyIiAvPgoKICAgIDxyZWN0IHg9IjkiIHk9IjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjQiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMyIgY2xhc3M9Imhvcm4tc2lsdmVyIiAvPgoKICAgIDwhLS0gT1JFTEhBUyBMQVRFUkFJUyAtLT4KICAgIDxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSIzIiBoZWlnaHQ9IjIiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIyIiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBjbGFzcz0iZnVyLW9yYW5nZSIgLz4KCiAgICA8cmVjdCB4PSIxMiIgeT0iNSIgd2lkdGg9IjMiIGhlaWdodD0iMiIgY2xhc3M9ImJhc2UtZGFyayIgLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBjbGFzcz0iZnVyLW9yYW5nZSIgLz4KCiAgICA8IS0tIENBQkXDh0EgQUZVTklMQURBIFBBUkEgQkFJWE8gKGZvY2luaG8gZGUgZ2F6ZWxhLCB5PTQgLT4gMTYpIC0tPgogICAgPHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGNsYXNzPSJiYXNlLWRhcmsiIC8+ICA8IS0tIHRvcG8gbGFyZ28gKG9saG9zKSAtLT4KICAgIDxyZWN0IHg9IjQiIHk9IjExIiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiAgPCEtLSBhZnVuaWxhIDEgLS0+CiAgICA8cmVjdCB4PSI1IiB5PSIxMyIgd2lkdGg9IjYiIGhlaWdodD0iMyIgY2xhc3M9ImJhc2UtZGFyayIgLz4gIDwhLS0gZm9jaW5obyAtLT4KCiAgICA8cmVjdCB4PSI0IiB5PSI1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBjbGFzcz0iZnVyLW9yYW5nZSIgLz4KICAgIDxyZWN0IHg9IjUiIHk9IjExIiB3aWR0aD0iNiIgaGVpZ2h0PSIyIiBjbGFzcz0iZnVyLW9yYW5nZSIgLz4KICAgIDxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iNCIgaGVpZ2h0PSIyIiBjbGFzcz0iZnVyLW9yYW5nZSIgLz4KCiAgICA8IS0tIExJU1RSQSBGQUNJQUwgQ0VOVFJBTCAtLT4KICAgIDxyZWN0IHg9IjciIHk9IjUiIHdpZHRoPSIyIiBoZWlnaHQ9IjEwIiBjbGFzcz0iZnVyLWxpZ2h0IiAvPgogICAgPHJlY3QgeD0iNyIgeT0iMTQiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIGNsYXNzPSJiYXNlLWRhcmsiIC8+IDwhLS0gTmFyaXogLS0+CgogICAgPCEtLSBPTEhPUyBHSUdBTlRFUyAoRXN0aWxvIE1hc2NvdGUgZG8gR28pIC0tPgogICAgPCEtLSBPbGhvIEVzcXVlcmRvIC0tPgogICAgPHJlY3QgeD0iNCIgeT0iNiIgd2lkdGg9IjMiIGhlaWdodD0iMyIgY2xhc3M9ImJhc2UtZGFyayIgLz4KICAgIDxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGNsYXNzPSJleWUtd2hpdGUiIC8+CiAgICA8cmVjdCB4PSI1IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiA8IS0tIFB1cGlsYSAtLT4KCiAgICA8IS0tIE9saG8gRGlyZWl0byAtLT4KICAgIDxyZWN0IHg9IjkiIHk9IjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGNsYXNzPSJiYXNlLWRhcmsiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNiIgd2lkdGg9IjIiIGhlaWdodD0iMiIgY2xhc3M9ImV5ZS13aGl0ZSIgLz4KICAgIDxyZWN0IHg9IjEwIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0iYmFzZS1kYXJrIiAvPiA8IS0tIFB1cGlsYSAtLT4KICAgIDwhLS0gVGVzdCBiYWRnZTogY3Jpc3AgcGl4ZWwgZGlhbW9uZCAocmVkIHw8IC8gZ3JlZW4gPnwpLCAxcHggd2hpdGUgYm9yZGVyK2dhcC4gLS0+CiAgICA8cmVjdCB4PSI1IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSI2IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjciIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSI3IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSI4IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSI5IiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC13aGl0ZSIvPgogICAgPHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXdoaXRlIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjE1IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3Qtd2hpdGUiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjciIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXJlZCIvPgogICAgPHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXJlZCIvPgogICAgPHJlY3QgeD0iNyIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXJlZCIvPgogICAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtcmVkIi8+CiAgICA8cmVjdCB4PSI4IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LXJlZCIvPgogICAgPHJlY3QgeD0iOSIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtcmVkIi8+CiAgICA8cmVjdCB4PSI5IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjkiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1yZWQiLz4KICAgIDxyZWN0IHg9IjExIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1ncmVlbiIvPgogICAgPHJlY3QgeD0iMTEiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LWdyZWVuIi8+CiAgICA8cmVjdCB4PSIxMSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjExIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjEyIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBjbGFzcz0idGVzdC1ncmVlbiIvPgogICAgPHJlY3QgeD0iMTIiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LWdyZWVuIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LWdyZWVuIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LWdyZWVuIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGNsYXNzPSJ0ZXN0LWdyZWVuIi8+CiAgICA8cmVjdCB4PSIxMyIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjEzIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgY2xhc3M9InRlc3QtZ3JlZW4iLz4KPC9zdmc+Cg==";
-function ra(e) {
+function da(e) {
   const t = e.toLowerCase();
   if (t.endsWith("_test.gad")) return gn;
   if (t.endsWith(".gadx")) return In;
@@ -1582,35 +1582,35 @@ function ra(e) {
 const mn = /* @__PURE__ */ H({
   name: "PanelExplorer",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f(), a = f(null), o = f(!1), l = f([]), r = f(""), c = "application/x-gad-ide-path", u = f(null), s = f(null);
+    const e = N(q), t = N(O, P(() => Q)), n = f(), a = f(null), o = f(!1), l = f([]), r = f(""), c = "application/x-gad-ide-path", u = f(null), s = f(null);
     let m, h = "";
-    const C = (p, y) => Z(p) !== y && y !== p && !y.startsWith(p + "/");
-    function M(p, y, G) {
+    const C = (p, b) => Z(p) !== b && b !== p && !b.startsWith(p + "/");
+    function M(p, b, G) {
       const V = u.value;
-      return V === null ? !1 : (p.stopPropagation(), C(V, y) ? (p.preventDefault(), p.dataTransfer && (p.dataTransfer.dropEffect = "move"), s.value = y, G != null && G.dir && !e.isExpanded(G.path) && h !== G.path && (clearTimeout(m), h = G.path, m = setTimeout(() => {
+      return V === null ? !1 : (p.stopPropagation(), C(V, b) ? (p.preventDefault(), p.dataTransfer && (p.dataTransfer.dropEffect = "move"), s.value = b, G != null && G.dir && !e.isExpanded(G.path) && h !== G.path && (clearTimeout(m), h = G.path, m = setTimeout(() => {
         s.value === G.path && !e.isExpanded(G.path) && e.toggleDir(G.path);
       }, 700)), !0) : (s.value = null, !0));
     }
-    function W(p, y) {
+    function W(p, b) {
       const G = u.value;
-      return G === null ? !1 : (p.preventDefault(), p.stopPropagation(), D(), C(G, y) && e.dropMove(G, y), !0);
+      return G === null ? !1 : (p.preventDefault(), p.stopPropagation(), D(), C(G, b) && e.dropMove(G, b), !0);
     }
     function D() {
       u.value = null, s.value = null, h = "", clearTimeout(m);
     }
     const Z = (p) => {
-      const y = p.lastIndexOf("/");
-      return y === -1 ? "" : p.slice(0, y);
+      const b = p.lastIndexOf("/");
+      return b === -1 ? "" : p.slice(0, b);
     };
-    function B(p, y) {
-      p.length && (l.value = p, r.value = y, o.value = !0);
+    function B(p, b) {
+      p.length && (l.value = p, r.value = b, o.value = !0);
     }
-    async function E(p, y) {
-      a.value = null, !(!e.canUpload.value || !p.dataTransfer) && B(await Yl(p.dataTransfer), y);
+    async function E(p, b) {
+      a.value = null, !(!e.canUpload.value || !p.dataTransfer) && B(await Yl(p.dataTransfer), b);
     }
     async function w(p) {
-      const y = p.target, G = Sa(y.files);
-      y.value = "", B(G, "");
+      const b = p.target, G = Ca(b.files);
+      b.value = "", B(G, "");
     }
     return () => i("div", {
       class: "pnl"
@@ -1618,19 +1618,19 @@ const mn = /* @__PURE__ */ H({
       class: "pnl-head"
     }, [i("span", {
       class: "text-caption font-weight-medium"
-    }, [t.value.explorer.toUpperCase()]), i("div", null, [e.canCreate.value && i(Se, null, [i(P, {
+    }, [t.value.explorer.toUpperCase()]), i("div", null, [e.canCreate.value && i(Se, null, [i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-file-plus-outline",
       title: t.value.newFile,
       onClick: () => e.newFile()
-    }, null), i(P, {
+    }, null), i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-folder-plus-outline",
       title: t.value.newFolder,
       onClick: () => e.newDir()
-    }, null)]), e.canUpload.value && i(Se, null, [i(P, {
+    }, null)]), e.canUpload.value && i(Se, null, [i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-upload-outline",
@@ -1639,40 +1639,40 @@ const mn = /* @__PURE__ */ H({
         var p;
         return (p = n.value) == null ? void 0 : p.click();
       }
-    }, null), i(P, {
+    }, null), i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-link-variant",
       title: t.value.importFromUrl,
       onClick: () => e.urlDialog.value = !0
-    }, null)]), e.canRename.value && i(P, {
+    }, null)]), e.canRename.value && i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-rename-outline",
       title: t.value.renameOpenFile,
       disabled: !e.openPath.value,
       onClick: () => e.renameOpen()
-    }, null), e.canMove.value && i(P, {
+    }, null), e.canMove.value && i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-file-move-outline",
       title: t.value.moveOpenFile,
       disabled: !e.openPath.value,
       onClick: () => e.moveOpen()
-    }, null), e.canDelete.value && i(P, {
+    }, null), e.canDelete.value && i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-delete-outline",
       title: t.value.deleteOpenFile,
       disabled: !e.openPath.value,
       onClick: () => e.removeOpen()
-    }, null), i(P, {
+    }, null), i(y, {
       size: "x-small",
       variant: "text",
       icon: e.showHidden.value ? "mdi-eye-off-outline" : "mdi-eye-outline",
       title: e.showHidden.value ? t.value.hideHidden : t.value.showHidden,
       onClick: () => e.toggleHidden()
-    }, null), e.canReset.value && e.canEdit.value && i(P, {
+    }, null), e.canReset.value && e.canEdit.value && i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-backup-restore",
@@ -1692,12 +1692,12 @@ const mn = /* @__PURE__ */ H({
         W(p, "") || e.canUpload.value && (p.preventDefault(), E(p, ""));
       }
     }, [e.rows.value.map((p) => {
-      const y = p.node.dir ? p.node.path : Z(p.node.path);
+      const b = p.node.dir ? p.node.path : Z(p.node.path);
       return i("div", {
         key: p.node.path,
         class: ["pnl-row", {
           "pnl-row--active": p.node.path === e.openPath.value,
-          "pnl-row--drop": e.canUpload.value && u.value === null && a.value === y,
+          "pnl-row--drop": e.canUpload.value && u.value === null && a.value === b,
           "pnl-row--movedrop": p.node.dir && s.value === p.node.path,
           "pnl-row--dragged": u.value === p.node.path
         }],
@@ -1712,16 +1712,16 @@ const mn = /* @__PURE__ */ H({
         onDragend: D,
         onClick: () => p.node.dir ? e.toggleDir(p.node.path) : e.openFile(p.node.path),
         onDragover: (G) => {
-          M(G, y, {
+          M(G, b, {
             dir: p.node.dir,
             path: p.node.path
-          }) || e.canUpload.value && (G.preventDefault(), G.stopPropagation(), a.value = y);
+          }) || e.canUpload.value && (G.preventDefault(), G.stopPropagation(), a.value = b);
         },
         onDrop: (G) => {
-          W(G, y) || e.canUpload.value && (G.preventDefault(), G.stopPropagation(), E(G, y));
+          W(G, b) || e.canUpload.value && (G.preventDefault(), G.stopPropagation(), E(G, b));
         }
-      }, [!p.node.dir && ra(p.node.path) ? i("img", {
-        src: ra(p.node.path),
+      }, [!p.node.dir && da(p.node.path) ? i("img", {
+        src: da(p.node.path),
         alt: "",
         width: "16",
         height: "16",
@@ -1730,7 +1730,7 @@ const mn = /* @__PURE__ */ H({
           imageRendering: "pixelated",
           verticalAlign: "-3px"
         }
-      }, null) : i(ee, {
+      }, null) : i($, {
         size: "16",
         class: "mr-1"
       }, {
@@ -1763,10 +1763,10 @@ const mn = /* @__PURE__ */ H({
     }, {
       raw: l.value,
       initialDir: r.value,
-      onConfirm: (p, y) => e.upload(p, y)
+      onConfirm: (p, b) => e.upload(p, b)
     }), null)]);
   }
-}), Et = /* @__PURE__ */ H({
+}), Ht = /* @__PURE__ */ H({
   name: "GadEditor",
   props: {
     path: {
@@ -1849,7 +1849,7 @@ const mn = /* @__PURE__ */ H({
   }) {
     const n = f();
     let a = null, o = !1;
-    const l = () => e.language ?? ha(e.path);
+    const l = () => e.language ?? fa(e.path);
     return ke(() => {
       a = new wl({
         parent: n.value,
@@ -1880,10 +1880,10 @@ const mn = /* @__PURE__ */ H({
       class: "gad-editor"
     }, null);
   }
-}), sa = (e) => e.slice(e.lastIndexOf("/") + 1), pn = (e, t) => e.length > t ? e.slice(0, t - 1) + "…" : e, vn = /* @__PURE__ */ H({
+}), ra = (e) => e.slice(e.lastIndexOf("/") + 1), pn = (e, t) => e.length > t ? e.slice(0, t - 1) + "…" : e, vn = /* @__PURE__ */ H({
   name: "PanelEditor",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = () => !!e.openPath.value, a = (o, l, r, c = {}) => i(P, {
+    const e = N(q), t = N(O, P(() => Q)), n = () => !!e.openPath.value, a = (o, l, r, c = {}) => i(y, {
       size: "small",
       variant: "text",
       icon: o,
@@ -1906,14 +1906,14 @@ const mn = /* @__PURE__ */ H({
             "editor-tab--active": r === e.active.value,
             "editor-tab--dirty": c
           }],
-          title: sa(l.path) + (c ? " • modified" : ""),
+          title: ra(l.path) + (c ? " • modified" : ""),
           onClick: () => e.activateTab(r),
           onMousedown: (u) => {
             u.button === 1 && (u.preventDefault(), e.closeTab(r));
           }
         }, [i("span", {
           class: "editor-tab-name"
-        }, [pn(sa(l.path), e.tabNameMax.value)]), i("span", {
+        }, [pn(ra(l.path), e.tabNameMax.value)]), i("span", {
           class: ["editor-tab-close", {
             "editor-tab-close--dirty": c
           }],
@@ -1934,7 +1934,7 @@ const mn = /* @__PURE__ */ H({
         disabled: !n() || e.isImage.value
       }), a("mdi-redo", t.value.redo, () => e.redo(), {
         disabled: !n() || e.isImage.value
-      })]), e.canRun.value && i(oa, {
+      })]), e.canRun.value && i(na, {
         vertical: !0,
         class: "mx-1"
       }, null), e.canRun.value && a("mdi-play", t.value.run, () => e.runActive(), {
@@ -1943,12 +1943,12 @@ const mn = /* @__PURE__ */ H({
       }), e.canDebug.value && a(e.session.value ? "mdi-restart" : "mdi-bug", e.session.value ? t.value.restart : t.value.debug, () => e.debugActive(), {
         disabled: !n(),
         color: "warning"
-      }), e.canRun.value && i(Za, {
+      }), e.canRun.value && i(Ga, {
         location: "bottom start"
       }, {
         activator: ({
           props: l
-        }) => i(P, A({
+        }) => i(y, A({
           size: "small",
           variant: "text",
           class: "text-none",
@@ -1957,7 +1957,7 @@ const mn = /* @__PURE__ */ H({
         }, l), {
           default: () => [e.runLabel.value]
         }),
-        default: () => i(Ga, {
+        default: () => i(Pa, {
           density: "compact",
           minWidth: "220"
         }, {
@@ -1974,7 +1974,7 @@ const mn = /* @__PURE__ */ H({
             active: e.activeProfile.value === l.name,
             onClick: () => e.activeProfile.value = l.name
           }, {
-            append: () => i(P, {
+            append: () => i(y, {
               size: "x-small",
               variant: "text",
               icon: "mdi-delete-outline",
@@ -1989,7 +1989,7 @@ const mn = /* @__PURE__ */ H({
             onClick: () => e.profileDialog.value = !0
           }, null)]
         })
-      }), e.stopped.value && i(Se, null, [i(oa, {
+      }), e.stopped.value && i(Se, null, [i(na, {
         vertical: !0,
         class: "mx-1"
       }, null), a("mdi-play-outline", t.value.continueRun, () => e.debugCmd("continue"), {
@@ -2014,7 +2014,7 @@ const mn = /* @__PURE__ */ H({
         }, null) : i("span", {
           class: "text-medium-emphasis"
         }, [t.value.noImagePreview])])
-      ) : n() ? i(Et, A({
+      ) : n() ? i(Ht, A({
         key: e.openPath.value + (e.canDebug.value ? ":debug" : ""),
         modelValue: e.source.value
       }, {
@@ -2081,7 +2081,7 @@ const mn = /* @__PURE__ */ H({
       }, [x("(not paused)")])])])]);
     };
   }
-}), Ba = /* @__PURE__ */ H({
+}), ka = /* @__PURE__ */ H({
   name: "InspectorNode",
   props: {
     inspect: {
@@ -2151,7 +2151,7 @@ const mn = /* @__PURE__ */ H({
       class: "ins-val"
     }, [l.value]), n.value && i("span", {
       class: "ins-load"
-    }, [x("…")])]), t.value && a.value ? a.value.map((s) => i(Ba, {
+    }, [x("…")])]), t.value && a.value ? a.value.map((s) => i(ka, {
       key: s.accessor,
       inspect: e.inspect,
       label: s.key,
@@ -2165,7 +2165,7 @@ const mn = /* @__PURE__ */ H({
 }), hn = /* @__PURE__ */ H({
   name: "PanelLocals",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f(!1), a = f(""), o = f(""), l = (r, c) => {
+    const e = N(q), t = N(O, P(() => Q)), n = f(!1), a = f(""), o = f(""), l = (r, c) => {
       r.trim() && (a.value = r, o.value = c, n.value = !0);
     };
     return () => {
@@ -2189,14 +2189,14 @@ const mn = /* @__PURE__ */ H({
         variant: "outlined",
         hideDetails: !0,
         onKeyup: (s) => s.key === "Enter" && e.doEval()
-      }), null), i(P, {
+      }), null), i(y, {
         size: "small",
         variant: "tonal",
         disabled: !e.stopped.value,
         onClick: () => e.doEval()
       }, {
         default: () => [x("Eval")]
-      }), i(P, {
+      }), i(y, {
         size: "x-small",
         variant: "text",
         icon: "mdi-file-tree-outline",
@@ -2216,7 +2216,7 @@ const mn = /* @__PURE__ */ H({
         class: "pnl-ellipsis"
       }, [s.name, x(" = "), s.value, x(" "), i("span", {
         class: "text-medium-emphasis"
-      }, [x("("), s.type, x(")")])]), i(P, {
+      }, [x("("), s.type, x(")")])]), i(y, {
         size: "x-small",
         variant: "text",
         icon: "mdi-file-tree-outline",
@@ -2243,7 +2243,7 @@ const mn = /* @__PURE__ */ H({
               overflow: "auto"
             }
           }, {
-            default: () => [n.value && i(Ba, {
+            default: () => [n.value && i(ka, {
               key: a.value,
               inspect: e.inspectFn,
               label: o.value,
@@ -2251,7 +2251,7 @@ const mn = /* @__PURE__ */ H({
               root: !0
             }, null)]
           }), i(re, null, {
-            default: () => [i(Ie, null, null), i(P, {
+            default: () => [i(Ie, null, null), i(y, {
               onClick: () => n.value = !1
             }, {
               default: () => [t.value.close]
@@ -2264,7 +2264,7 @@ const mn = /* @__PURE__ */ H({
 }), Cn = /* @__PURE__ */ H({
   name: "PanelOutput",
   setup() {
-    const e = N(q), t = N(O, b(() => Q));
+    const e = N(q), t = N(O, P(() => Q));
     return () => {
       var a;
       const n = e.runRes.value;
@@ -2327,7 +2327,7 @@ const bn = {
 }, Pn = /* @__PURE__ */ H({
   name: "PanelDocs",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f(""), a = f(""), o = f(!1);
+    const e = N(q), t = N(O, P(() => Q)), n = f(""), a = f(""), o = f(!1);
     let l;
     async function r() {
       if (!(e.docKind.value !== "gad" || !e.openPath.value)) {
@@ -2361,7 +2361,7 @@ const bn = {
       class: "pnl-head"
     }, [i("span", {
       class: "text-caption font-weight-medium"
-    }, [bn[e.docKind.value]]), i(P, {
+    }, [bn[e.docKind.value]]), i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-refresh",
@@ -2458,9 +2458,9 @@ const An = H({
                 r.length && (h.stopPropagation(), t[o] = c);
               }
             },
-            r.length > 0 ? [ie(ee, { size: "16" }, () => c ? "mdi-chevron-down" : "mdi-chevron-right")] : []
+            r.length > 0 ? [ie($, { size: "16" }, () => c ? "mdi-chevron-down" : "mdi-chevron-right")] : []
           ),
-          ie(ee, { size: "16", style: { color: s } }, () => u),
+          ie($, { size: "16", style: { color: s } }, () => u),
           ie("span", a.name),
           a.detail ? ie("span", { class: "text-medium-emphasis", style: { overflow: "hidden", textOverflow: "ellipsis" } }, a.detail) : null
         ]
@@ -2476,7 +2476,7 @@ const An = H({
 }), Mn = /* @__PURE__ */ H({
   name: "PanelStructure",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f([]), a = f("");
+    const e = N(q), t = N(O, P(() => Q)), n = f([]), a = f("");
     let o;
     async function l() {
       const c = e.api.symbols;
@@ -2499,7 +2499,7 @@ const An = H({
       class: "pnl-head"
     }, [i("span", {
       class: "text-caption font-weight-medium"
-    }, [t.value.structure.toUpperCase()]), i(P, {
+    }, [t.value.structure.toUpperCase()]), i(y, {
       size: "x-small",
       variant: "text",
       icon: "mdi-refresh",
@@ -2524,7 +2524,7 @@ const An = H({
 }), kn = /* @__PURE__ */ H({
   name: "PanelBreakpoints",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f("current"), a = (o, l) => {
+    const e = N(q), t = N(O, P(() => Q)), n = f("current"), a = (o, l) => {
       const r = e.bpMetaFor(o)[l] || {};
       return i("div", {
         key: o + ":" + l,
@@ -2535,7 +2535,7 @@ const An = H({
         class: "bp-entry",
         title: t.value.goToLine,
         onClick: () => e.gotoFileLine(o, l)
-      }, [i(ee, {
+      }, [i($, {
         size: "14",
         color: "error",
         class: "mr-1"
@@ -2545,13 +2545,13 @@ const An = H({
         class: "bp-cond"
       }, [x(" if "), r.condition]) : null]), i("span", {
         class: "bp-actions"
-      }, [i(P, {
+      }, [i(y, {
         size: "x-small",
         variant: "text",
         icon: "mdi-pencil-outline",
         title: t.value.editCondition,
         onClick: () => e.openBpCondition(o, l)
-      }, null), i(P, {
+      }, null), i(y, {
         size: "x-small",
         variant: "text",
         icon: "mdi-close",
@@ -2563,7 +2563,7 @@ const An = H({
       const o = e.openPath.value, l = e.allBreakpoints();
       return i("div", {
         class: "pnl"
-      }, [i(Ma, A({
+      }, [i(Aa, A({
         modelValue: n.value
       }, {
         "onUpdate:modelValue": (r) => n.value = r
@@ -2613,7 +2613,7 @@ const An = H({
   setup(e, {
     emit: t
   }) {
-    const n = N(O, b(() => Q)), a = f(e.initial.condition ?? ""), o = f(!!e.initial.disabled);
+    const n = N(O, P(() => Q)), a = f(e.initial.condition ?? ""), o = f(!!e.initial.disabled);
     Y(() => e.modelValue, (r) => {
       r && (a.value = e.initial.condition ?? "", o.value = !!e.initial.disabled);
     });
@@ -2657,11 +2657,11 @@ const An = H({
             class: "mt-2"
           }), null)]
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => t("update:modelValue", !1)
           }, {
             default: () => [n.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             onClick: l
           }, {
@@ -2673,7 +2673,7 @@ const An = H({
   }
 });
 function jn(e) {
-  return typeof e == "function" || Object.prototype.toString.call(e) === "[object Object]" && !ca(e);
+  return typeof e == "function" || Object.prototype.toString.call(e) === "[object Object]" && !ua(e);
 }
 const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-line", "dictItemNewLine"], ["call-params-in-new-line", "callParamsNewLine"]], Dn = /* @__PURE__ */ H({
   name: "SettingsDialog",
@@ -2707,7 +2707,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
   setup(e, {
     emit: t
   }) {
-    const n = N(O, b(() => Q)), a = (p) => !e.tabs.length || e.tabs.includes(p), o = f(e.tabs[0] ?? "panels"), l = (p) => e.config[p] || {}, r = l("fmt"), c = l("transpile"), u = l("template"), s = Ce(Object.fromEntries(Gt.map(([p]) => [p, r[p] === !0]))), m = f(r.format === !0), h = f(String(r["max-columns"] ?? "")), C = f(r.backup === !0), M = f(String(c.writeFunc ?? "")), W = f(String(c.rawStrFuncStart ?? "")), D = f(String(c.rawStrFuncEnd ?? "")), Z = f(String(u.start_delimiter ?? "")), B = f(String(u.end_delimiter ?? ""));
+    const n = N(O, P(() => Q)), a = (p) => !e.tabs.length || e.tabs.includes(p), o = f(e.tabs[0] ?? "panels"), l = (p) => e.config[p] || {}, r = l("fmt"), c = l("transpile"), u = l("template"), s = Ce(Object.fromEntries(Gt.map(([p]) => [p, r[p] === !0]))), m = f(r.format === !0), h = f(String(r["max-columns"] ?? "")), C = f(r.backup === !0), M = f(String(c.writeFunc ?? "")), W = f(String(c.rawStrFuncStart ?? "")), D = f(String(c.rawStrFuncEnd ?? "")), Z = f(String(u.start_delimiter ?? "")), B = f(String(u.end_delimiter ?? ""));
     function E() {
       const p = {
         ...r
@@ -2715,8 +2715,8 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
       for (const [te] of Gt)
         s[te] ? p[te] = !0 : delete p[te];
       m.value ? p.format = !0 : delete p.format;
-      const y = parseInt(h.value, 10);
-      Number.isFinite(y) && y > 0 ? p["max-columns"] = y : delete p["max-columns"], C.value ? p.backup = !0 : delete p.backup;
+      const b = parseInt(h.value, 10);
+      Number.isFinite(b) && b > 0 ? p["max-columns"] = b : delete p["max-columns"], C.value ? p.backup = !0 : delete p.backup;
       const G = {
         ...c
       }, V = (te, le, U) => {
@@ -2735,24 +2735,24 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
     }
     const w = (p) => ({
       modelValue: p.value,
-      "onUpdate:modelValue": (y) => p.value = y
+      "onUpdate:modelValue": (b) => p.value = b
     });
     return () => {
       let p;
       return i(ce, A({
         modelValue: e.modelValue
       }, {
-        "onUpdate:modelValue": (y) => t("update:modelValue", y)
+        "onUpdate:modelValue": (b) => t("update:modelValue", b)
       }, {
         maxWidth: "560"
       }), {
         default: () => [i(de, null, {
           default: () => [i(ue, null, {
             default: () => [n.value.settings]
-          }), i(Ma, A({
+          }), i(Aa, A({
             modelValue: o.value
           }, {
-            "onUpdate:modelValue": (y) => o.value = y
+            "onUpdate:modelValue": (b) => o.value = b
           }), {
             default: () => [a("panels") && i(Ae, {
               value: "panels"
@@ -2775,17 +2775,17 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             default: () => [i(dn, A({
               modelValue: o.value
             }, {
-              "onUpdate:modelValue": (y) => o.value = y
+              "onUpdate:modelValue": (b) => o.value = b
             }), {
               default: () => [i(_e, {
                 value: "panels"
-              }, jn(p = e.panels.map((y) => i(Ze, A({
-                key: y.id,
-                modelValue: y.visible
+              }, jn(p = e.panels.map((b) => i(Ze, A({
+                key: b.id,
+                modelValue: b.visible
               }, {
-                "onUpdate:modelValue": (G) => e.onTogglePanel(y.id, !!G)
+                "onUpdate:modelValue": (G) => e.onTogglePanel(b.id, !!G)
               }, {
-                label: y.label,
+                label: b.label,
                 density: "compact",
                 hideDetails: !0
               }), null))) ? p : {
@@ -2796,7 +2796,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
                 default: () => [i(Ze, A({
                   modelValue: m.value
                 }, {
-                  "onUpdate:modelValue": (y) => m.value = !!y
+                  "onUpdate:modelValue": (b) => m.value = !!b
                 }, {
                   label: n.value.forceMultiline,
                   density: "compact",
@@ -2804,17 +2804,17 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
                 }), null), i(K, A({
                   modelValue: h.value
                 }, {
-                  "onUpdate:modelValue": (y) => h.value = y
+                  "onUpdate:modelValue": (b) => h.value = b
                 }, {
                   label: n.value.maxColumns,
                   type: "number",
                   density: "compact",
                   hideDetails: !0
-                }), null), Gt.map(([y, G]) => i(Ze, A({
-                  key: y,
-                  modelValue: s[y]
+                }), null), Gt.map(([b, G]) => i(Ze, A({
+                  key: b,
+                  modelValue: s[b]
                 }, {
-                  "onUpdate:modelValue": (V) => s[y] = !!V
+                  "onUpdate:modelValue": (V) => s[b] = !!V
                 }, {
                   label: n.value[G],
                   density: "compact",
@@ -2822,7 +2822,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
                 }), null)), i(Ze, A({
                   modelValue: C.value
                 }, {
-                  "onUpdate:modelValue": (y) => C.value = !!y
+                  "onUpdate:modelValue": (b) => C.value = !!b
                 }, {
                   label: n.value.keepBackup,
                   density: "compact",
@@ -2867,11 +2867,11 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
               })]
             })]
           }), i(re, null, {
-            default: () => [i(Ie, null, null), i(P, {
+            default: () => [i(Ie, null, null), i(y, {
               onClick: () => t("update:modelValue", !1)
             }, {
               default: () => [n.value.cancel]
-            }), i(P, {
+            }), i(y, {
               color: "primary",
               onClick: E
             }, {
@@ -2902,7 +2902,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
   setup(e, {
     emit: t
   }) {
-    const n = N(O, b(() => Q)), a = f(""), o = f(e.defaultPath), l = f([]), r = f(""), c = () => /\.gadx$/i.test(o.value);
+    const n = N(O, P(() => Q)), a = f(""), o = f(e.defaultPath), l = f([]), r = f(""), c = () => /\.gadx$/i.test(o.value);
     Y(() => e.modelValue, (s) => {
       s && (o.value = e.defaultPath, a.value || (a.value = e.defaultPath.split("/").pop() ?? "profile"));
     });
@@ -2980,11 +2980,11 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             class: "mt-2"
           }), null)]
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => t("update:modelValue", !1)
           }, {
             default: () => [n.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             disabled: !o.value.trim(),
             onClick: u
@@ -3009,7 +3009,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
   setup(e, {
     emit: t
   }) {
-    const n = N(O, b(() => Q)), a = f("");
+    const n = N(O, P(() => Q)), a = f("");
     Y(() => e.request, (l) => {
       l && (a.value = l.initial);
     });
@@ -3049,11 +3049,11 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             }), null)];
           }
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => o(!1)
           }, {
             default: () => [n.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             onClick: () => o(!0)
           }, {
@@ -3077,7 +3077,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
   setup(e, {
     emit: t
   }) {
-    const n = N(O, b(() => Q)), a = (o) => {
+    const n = N(O, P(() => Q)), a = (o) => {
       var l;
       (l = e.request) == null || l.resolve(o), t("done");
     };
@@ -3104,11 +3104,11 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             return [(o = e.request) == null ? void 0 : o.message];
           }
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => a(!1)
           }, {
             default: () => [n.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             onClick: () => a(!0)
           }, {
@@ -3138,7 +3138,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
   setup(e, {
     emit: t
   }) {
-    const n = N(q), a = N(O, b(() => Q)), o = f(""), l = f(!0), r = f(!1), c = f(""), u = f(""), s = f(!1), m = b(() => /\.(zip|tar|tar\.gz|tgz)(\?|#|$)/i.test(o.value));
+    const n = N(q), a = N(O, P(() => Q)), o = f(""), l = f(!0), r = f(!1), c = f(""), u = f(""), s = f(!1), m = P(() => /\.(zip|tar|tar\.gz|tgz)(\?|#|$)/i.test(o.value));
     async function h() {
       if (o.value.trim()) {
         r.value = !0, c.value = "";
@@ -3174,7 +3174,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             autofocus: !0,
             hideDetails: !0,
             onKeyup: (C) => C.key === "Enter" && h()
-          }), null), m.value && n.canExtract.value && i(Aa, A({
+          }), null), m.value && n.canExtract.value && i(Za, A({
             modelValue: l.value
           }, {
             "onUpdate:modelValue": (C) => l.value = !!C
@@ -3197,7 +3197,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             readonly: !0,
             hideDetails: !0,
             onClick: () => s.value = !s.value
-          }, null), i(P, {
+          }, null), i(y, {
             size: "small",
             variant: "text",
             icon: "mdi-folder-search-outline",
@@ -3205,7 +3205,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             onClick: () => s.value = !s.value
           }, null)]), s.value && i("div", {
             class: "dirtree-box mt-1"
-          }, [i(Ht, {
+          }, [i(zt, {
             root: n.tree.value,
             selected: u.value,
             onSelect: (C) => {
@@ -3225,11 +3225,11 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             class: "pnl-diag mt-2"
           }, [c.value])]
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             onClick: () => t("update:modelValue", !1)
           }, {
             default: () => [a.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             loading: r.value,
             disabled: !o.value.trim(),
@@ -3244,7 +3244,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
 }), Wn = /* @__PURE__ */ H({
   name: "MoveDialog",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = f("");
+    const e = N(q), t = N(O, P(() => Q)), n = f("");
     Y(() => e.moveReq.value, (o) => {
       o && (n.value = o.path.includes("/") ? o.path.slice(0, o.path.lastIndexOf("/")) : "");
     });
@@ -3270,18 +3270,18 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
             class: "text-caption mb-1"
           }, [x("To the folder: "), n.value || "/ (root)"]), i("div", {
             class: "dirtree-box"
-          }, [i(Ht, {
+          }, [i(zt, {
             root: e.tree.value,
             selected: n.value,
             onSelect: (o) => n.value = o
           }, null)])]
         }), i(re, null, {
-          default: () => [i(Ie, null, null), i(P, {
+          default: () => [i(Ie, null, null), i(y, {
             variant: "text",
             onClick: () => a(null)
           }, {
             default: () => [t.value.cancel]
-          }), i(P, {
+          }), i(y, {
             color: "primary",
             variant: "flat",
             onClick: () => a(n.value)
@@ -3292,7 +3292,7 @@ const Gt = [["array-item-in-new-line", "arrayItemNewLine"], ["dict-item-in-new-l
       })]
     });
   }
-}), wn = Symbol("gad-ide-extra-panels"), ja = Symbol("gad-ide-extra-panel-expand");
+}), wn = Symbol("gad-ide-extra-panels"), Ba = Symbol("gad-ide-extra-panel-expand");
 function Rn(e) {
   return /* @__PURE__ */ H({
     name: "PanelExtra_" + e.id.replace(/\W/g, "_"),
@@ -3308,7 +3308,7 @@ function Rn(e) {
       let o;
       return ke(() => {
         a(), o = t.params.containerApi.onDidMaximizedGroupChange(a);
-      }), fe(() => o == null ? void 0 : o.dispose()), We(ja, {
+      }), fe(() => o == null ? void 0 : o.dispose()), We(Ba, {
         maximized: n,
         toggle: () => {
           t.params.api.isMaximized() ? t.params.api.exitMaximized() : t.params.api.maximize(), a();
@@ -3336,8 +3336,8 @@ const Vn = /* @__PURE__ */ H({
     }
   },
   setup(e) {
-    const t = N(ja, null);
-    return () => t && i(P, {
+    const t = N(Ba, null);
+    return () => t && i(y, {
       size: "x-small",
       variant: e.variant,
       icon: t.maximized.value ? "mdi-arrow-collapse" : "mdi-arrow-expand",
@@ -3378,13 +3378,13 @@ function Tn(e, t) {
         title: l.value ? t().restore : t().expand,
         "data-tab-expand": a.id,
         "data-maximized": l.value ? "true" : "false"
-      }, c(u)), [i(ee, {
+      }, c(u)), [i($, {
         size: "14",
         icon: l.value ? "mdi-arrow-collapse" : "mdi-arrow-expand"
       }, null)]), i("div", A({
         class: "dv-default-tab-action",
         "data-tab-close": a.id
-      }, c(() => a.close())), [i(ee, {
+      }, c(() => a.close())), [i($, {
         size: "14",
         icon: "mdi-close"
       }, null)])]);
@@ -3397,7 +3397,7 @@ function Ln(e, t) {
     (a === "" ? n === void 0 : t === a || t.startsWith(a + "/")) && (n === void 0 || a.length > n.length) && (n = a);
   return n;
 }
-function Da(e) {
+function ja(e) {
   const t = $e([""]), n = f(null);
   e.api.gitRepos && e.api.gitRepos().then((c) => {
     c.length && (t.value = c);
@@ -3405,7 +3405,7 @@ function Da(e) {
   }), Y(() => e.openPath.value, () => {
     n.value = null;
   });
-  const a = b(() => n.value !== null && t.value.includes(n.value) ? n.value : Ln(t.value, e.openPath.value) ?? t.value[0] ?? ""), o = b(() => e.api.gitFor ? e.api.gitFor(a.value) : e.api.git);
+  const a = P(() => n.value !== null && t.value.includes(n.value) ? n.value : Ln(t.value, e.openPath.value) ?? t.value[0] ?? ""), o = P(() => e.api.gitFor ? e.api.gitFor(a.value) : e.api.git);
   return { repos: t, repo: a, choose: (c) => {
     n.value = c;
   }, api: o, rel: (c) => {
@@ -3413,7 +3413,7 @@ function Da(e) {
     return u ? c.startsWith(u + "/") ? c.slice(u.length + 1) : "" : c;
   }, abs: (c) => a.value ? a.value + "/" + c : c };
 }
-const za = /* @__PURE__ */ H({
+const Da = /* @__PURE__ */ H({
   name: "RepoSelect",
   props: {
     git: {
@@ -3453,7 +3453,7 @@ const za = /* @__PURE__ */ H({
   name: "PanelChanges",
   setup() {
     var o;
-    const e = N(q), t = N(O, b(() => Q)), n = ((o = e.workspace.actions) == null ? void 0 : o.edit) ?? !0, a = Da(e);
+    const e = N(q), t = N(O, P(() => Q)), n = ((o = e.workspace.actions) == null ? void 0 : o.edit) ?? !0, a = ja(e);
     return () => i(Hi, {
       key: a.repo.value,
       api: a.api.value,
@@ -3464,7 +3464,7 @@ const za = /* @__PURE__ */ H({
       messages: t.value,
       onSaved: (l) => void e.refreshFile(a.abs(l))
     }, {
-      actions: () => [i(za, {
+      actions: () => [i(Da, {
         git: a,
         label: t.value.repository,
         workspace: t.value.workspaceRepository
@@ -3474,7 +3474,7 @@ const za = /* @__PURE__ */ H({
 }), Fn = /* @__PURE__ */ H({
   name: "PanelGit",
   setup() {
-    const e = N(q), t = N(O, b(() => Q)), n = Da(e), a = N(ba, b(() => ""));
+    const e = N(q), t = N(O, P(() => Q)), n = ja(e), a = N(ya, P(() => ""));
     return () => i(Ei, {
       key: n.repo.value,
       api: n.api.value,
@@ -3484,7 +3484,7 @@ const za = /* @__PURE__ */ H({
       commit: a.value,
       onChanged: () => void e.filesChanged()
     }, {
-      actions: () => [i(za, {
+      actions: () => [i(Da, {
         git: n,
         label: t.value.repository,
         workspace: t.value.workspaceRepository
@@ -3512,7 +3512,7 @@ function Jn(e, t) {
     a.temporary && !t(a.id) || (a.side === "bottom" ? (a.align === "right" ? n.bottom.end : n.bottom.start).push(a) : n[a.side].push(a));
   return n;
 }
-function Bt(e) {
+function za(e) {
   return e == null || e === "" || e === 0 ? "" : String(e);
 }
 function Xn(e, t) {
@@ -3563,11 +3563,11 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
   setup(e, {
     slots: t
   }) {
-    const n = b(() => ({
+    const n = P(() => ({
       ...Ha,
       ...e.titles
-    })), a = b(() => Jn(e.buttons, e.isOpen)), o = (l, r) => {
-      const c = e.isOpen(l.id), u = e.maximized === l.id, s = Bt(l.badge);
+    })), a = P(() => Jn(e.buttons, e.isOpen)), o = (l, r) => {
+      const c = e.isOpen(l.id), u = e.maximized === l.id, s = za(l.badge);
       return i("span", {
         key: l.id,
         class: ["gad-ide__strip-item", {
@@ -3583,7 +3583,7 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
         "data-extra-open": l.id,
         "data-open": c ? "true" : "false",
         onClick: () => e.onToggle(l.id, !c)
-      }, [i(ee, {
+      }, [i($, {
         size: "16",
         icon: l.icon
       }, null), i("span", {
@@ -3591,7 +3591,7 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
       }, [l.label]), s && i("span", {
         class: "gad-ide__strip-badge",
         "data-strip-badge": l.id
-      }, [s]), i(ee, {
+      }, [s]), i($, {
         size: "14",
         icon: Un(r, c)
       }, null)]), c && (l.expand ?? !0) && e.onExpand && i("button", {
@@ -3601,7 +3601,7 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
         "data-strip-expand": l.id,
         "data-maximized": u ? "true" : "false",
         onClick: () => e.onExpand(l.id)
-      }, [i(ee, {
+      }, [i($, {
         size: "14",
         icon: u ? "mdi-arrow-collapse" : "mdi-arrow-expand"
       }, null)]), c && l.temporary && i("button", {
@@ -3610,7 +3610,7 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
         title: n.value.close,
         "data-strip-close": l.id,
         onClick: () => e.onClose ? e.onClose(l.id) : e.onToggle(l.id, !1)
-      }, [i(ee, {
+      }, [i($, {
         size: "14",
         icon: "mdi-close"
       }, null)])]);
@@ -3640,7 +3640,7 @@ const Ha = { expand: "Expand", restore: "Restore", close: "Close", float: "Float
   }
 });
 function On(e) {
-  return typeof e == "function" || Object.prototype.toString.call(e) === "[object Object]" && !ca(e);
+  return typeof e == "function" || Object.prototype.toString.call(e) === "[object Object]" && !ua(e);
 }
 function _n(e, t, n, a) {
   return /* @__PURE__ */ H({
@@ -3662,21 +3662,28 @@ function _n(e, t, n, a) {
       fe(() => c.dispose());
       const u = {
         onPointerdown: (m) => m.stopPropagation()
-      }, s = (m) => i(P, A({
-        key: m.id,
-        size: "x-small",
-        variant: m.primary ? "tonal" : "text",
-        density: "comfortable",
-        icon: m.icon,
-        title: m.title,
-        disabled: m.disabled,
-        "data-panel-action": m.id,
-        onClick: m.onClick
-      }, u), {
-        default: () => [Bt(m.badge) ? i("span", {
-          class: "gad-dock__action-badge"
-        }, [Bt(m.badge)]) : void 0]
-      });
+      }, s = (m) => {
+        const h = {
+          key: m.id,
+          size: "x-small",
+          variant: m.primary ? "tonal" : "text",
+          density: "comfortable",
+          color: m.primary ? "primary" : void 0,
+          icon: m.icon,
+          title: m.title,
+          disabled: m.disabled,
+          "data-panel-action": m.id,
+          onClick: m.onClick,
+          ...u
+        }, C = za(m.badge);
+        return C ? i(y, h, {
+          default: () => [i($, {
+            icon: m.icon
+          }, null), i("span", {
+            class: "gad-dock__action-badge"
+          }, [C])]
+        }) : i(y, h, null);
+      };
       return () => {
         var D;
         const m = o.params.activePanel;
@@ -3688,12 +3695,12 @@ function _n(e, t, n, a) {
         return i("div", {
           class: "gad-dock__actions",
           "data-group-actions": m.id
-        }, [h.map(s), C.length > 0 && i(Za, {
+        }, [h.map(s), C.length > 0 && i(Ga, {
           location: "bottom end"
         }, {
           activator: ({
             props: Z
-          }) => i(P, A(Z, {
+          }) => i(y, A(Z, {
             size: "x-small",
             variant: "text",
             density: "comfortable",
@@ -3702,7 +3709,7 @@ function _n(e, t, n, a) {
           }, u), null),
           default: () => {
             let Z;
-            return i(Ga, {
+            return i(Pa, {
               density: "compact"
             }, On(Z = C.map((B) => i(qe, {
               key: B.id,
@@ -3715,7 +3722,7 @@ function _n(e, t, n, a) {
               default: () => [Z]
             });
           }
-        }), t.maximize && i(P, A({
+        }), t.maximize && i(y, A({
           size: "x-small",
           variant: "text",
           density: "comfortable",
@@ -3727,7 +3734,7 @@ function _n(e, t, n, a) {
           onClick: () => {
             m.api.isMaximized() ? m.api.exitMaximized() : m.api.maximize(), r();
           }
-        }), null), t.float && !W && i(P, A({
+        }), null), t.float && !W && i(y, A({
           size: "x-small",
           variant: "text",
           density: "comfortable",
@@ -3736,7 +3743,7 @@ function _n(e, t, n, a) {
           "data-group-float": m.id
         }, u, {
           onClick: () => o.params.containerApi.addFloatingGroup(m)
-        }), null), t.close && i(P, A({
+        }), null), t.close && i(y, A({
           size: "x-small",
           variant: "text",
           density: "comfortable",
@@ -3797,7 +3804,7 @@ const Kn = /* @__PURE__ */ H({
     }
   },
   setup(e) {
-    const t = b(() => ({
+    const t = P(() => ({
       ...Ha,
       ...e.titles
     })), n = e.groupActions ?? {}, a = e.panelActions || n.maximize || n.float || n.close ? _n((c) => {
@@ -3810,7 +3817,7 @@ const Kn = /* @__PURE__ */ H({
       e.state.api.value = c.api, (u = e.onReady) == null || u.call(e, c), e.state.sync(), o = [c.api.onDidMaximizedGroupChange(() => e.state.sync()), c.api.onDidLayoutChange(() => e.state.sync())];
     }
     fe(() => o.forEach((c) => c.dispose()));
-    const r = b(() => e.dark ? bl : Pl);
+    const r = P(() => e.dark ? bl : Pl);
     return () => i(Gl, {
       style: {
         height: "100%"
@@ -4122,7 +4129,7 @@ const Zt = [
   setup(e, {
     emit: t
   }) {
-    const n = b(() => e.dark), a = Al(() => e.messages), o = an(e.api, e.workspace, n, {
+    const n = P(() => e.dark), a = Al(() => e.messages), o = an(e.api, e.workspace, n, {
       onReset: e.onReset,
       onUpload: e.onUpload,
       getRunProfiles: () => e.runProfiles,
@@ -4136,7 +4143,7 @@ const Zt = [
       fileTypes: e.fileTypes,
       getWords: () => a.value
     });
-    We(q, o), We(O, a), We(ba, b(() => e.gitCommit)), Y(() => e.fontSize, (g) => {
+    We(q, o), We(O, a), We(ya, P(() => e.gitCommit)), Y(() => e.fontSize, (g) => {
       g !== o.fontSize.value && o.setFontSize(g);
     });
     let l = null, r = null, c = !1, u = "";
@@ -4162,7 +4169,7 @@ const Zt = [
     ] : [], ...e.extraPanels], M = /* @__PURE__ */ new Set(["editor", "explorer", "structure", "docs", ...C.filter((g) => g.tabExpand).map((g) => g.id)]), W = Tn(M, () => ({
       expand: a.value.expand,
       restore: a.value.restore
-    })), D = b(() => C.map((g) => ({
+    })), D = P(() => C.map((g) => ({
       id: g.id,
       label: g.label,
       add: (v) => {
@@ -4188,7 +4195,7 @@ const Zt = [
       ...$n
     };
     for (const g of C) Z[g.id] = Rn(g);
-    const B = (g) => g.word ? a.value[g.word] : g.label, E = b(() => [...(e.panels ? Zt.filter((g) => e.panels.includes(g.id)) : Zt).map((g) => ({
+    const B = (g) => g.word ? a.value[g.word] : g.label, E = P(() => [...(e.panels ? Zt.filter((g) => e.panels.includes(g.id)) : Zt).map((g) => ({
       ...g,
       label: B(g)
     })), ...D.value]), w = (g) => E.value.some((v) => v.id === g);
@@ -4205,7 +4212,7 @@ const Zt = [
       const k = g.getPanel(v.id);
       k && k.title !== v.label && k.api.setTitle(v.label);
     }
-    function y(g) {
+    function b(g) {
       for (const v of E.value) v.id !== "docs" && v.id !== "structure" && !D.value.some((k) => k.id === v.id) && p(g, v);
       for (const v of e.openPanels) {
         const k = D.value.find((j) => j.id === v);
@@ -4227,9 +4234,9 @@ const Zt = [
       l = g.api;
       const v = e.layoutConfig;
       try {
-        v && v.grid ? (l.fromJSON(v), G(l), R(l), l.panels.length || y(l)) : y(l);
+        v && v.grid ? (l.fromJSON(v), G(l), R(l), l.panels.length || b(l)) : b(l);
       } catch {
-        l.clear(), y(l);
+        l.clear(), b(l);
       }
       if (e.gitCommit && !l.getPanel("git")) {
         const j = D.value.find((J) => J.id === "git");
@@ -4322,7 +4329,7 @@ const Zt = [
         }
     }
     const ne = {
-      buttons: b(() => C.filter((g) => g.toolbarButton).map((g) => ({
+      buttons: P(() => C.filter((g) => g.toolbarButton).map((g) => ({
         id: g.id,
         label: g.label,
         icon: g.icon ?? "mdi-view-split-horizontal",
@@ -4338,7 +4345,7 @@ const Zt = [
       }
     };
     We(wn, ne);
-    const Te = (g, v, k = !1) => i(P, {
+    const Te = (g, v, k = !1) => i(y, {
       key: g.id,
       size: "small",
       variant: m.has(g.id) ? "tonal" : "text",
@@ -4349,7 +4356,7 @@ const Zt = [
       onClick: v
     }, {
       default: () => [g.label]
-    }), je = b(() => {
+    }), je = P(() => {
       const g = (j, J) => ({
         ...j,
         side: J,
@@ -4383,7 +4390,7 @@ const Zt = [
     function rt(g, v) {
       v ? g === "explorer" || g === "structure" ? ot(g) : g === "docs" ? o.requestDocs() : ne.open(g) : Be(g, !1);
     }
-    const st = b(() => E.value.map((g) => ({
+    const st = P(() => E.value.map((g) => ({
       id: g.id,
       label: g.label,
       visible: m.has(g.id)
@@ -4405,7 +4412,7 @@ const Zt = [
       }, [i("div", {
         class: "gad-ide__header",
         "data-ide-header": !0
-      }, [ne.buttons.value.filter((v) => !v.bottom && v.align === "left").map((v) => Te(v, () => ne.open(v.id))), i(P, {
+      }, [ne.buttons.value.filter((v) => !v.bottom && v.align === "left").map((v) => Te(v, () => ne.open(v.id))), i(y, {
         size: "small",
         variant: "text",
         prependIcon: "mdi-cog-outline",
@@ -4419,7 +4426,7 @@ const Zt = [
       }, null), ne.buttons.value.filter((v) => !v.bottom && v.align === "right").map((v) => Te(v, () => ne.open(v.id))), e.headerActions.map((v) => (
         // with a label, its text beside the icon; else an icon button
         // (no children: a default slot, even empty, hides the icon)
-        v.label ? i(P, {
+        v.label ? i(y, {
           key: "action-" + v.id,
           size: "small",
           variant: "text",
@@ -4430,7 +4437,7 @@ const Zt = [
           onClick: v.onClick
         }, {
           default: () => [v.label]
-        }) : i(P, {
+        }) : i(y, {
           key: "action-" + v.id,
           size: "small",
           variant: "text",
@@ -4992,7 +4999,7 @@ const Ea = /* @__PURE__ */ H({
         case "render-md":
           return i("div", {
             class: "gp-doc-rendered",
-            innerHTML: lt(zt(s.markdown ?? ""), e.docPath, e.docRootFor)
+            innerHTML: lt(Dt(s.markdown ?? ""), e.docPath, e.docRootFor)
           }, null);
         case "render-html":
           return i("div", {
@@ -5047,7 +5054,7 @@ const Ea = /* @__PURE__ */ H({
         style: {
           maxWidth: "180px"
         }
-      }), null), i(P, {
+      }), null), i(y, {
         class: "gp-doc-ctl",
         size: "small",
         height: "32",
@@ -5134,10 +5141,10 @@ Open the *Doc* panel to see this rendered.
   setup(e) {
     const t = f("gad"), n = Ce({
       ...io
-    }), a = b({
+    }), a = P({
       get: () => n[t.value],
       set: (B) => n[t.value] = B
-    }), o = b(() => no[t.value]), l = f(!1), r = f(""), c = f(!1), u = f(0), s = f(0), m = f(0), h = f(null), C = e.runner.diagnose ? (B) => e.runner.diagnose(B, o.value) : void 0;
+    }), o = P(() => no[t.value]), l = f(!1), r = f(""), c = f(!1), u = f(0), s = f(0), m = f(0), h = f(null), C = e.runner.diagnose ? (B) => e.runner.diagnose(B, o.value) : void 0;
     async function M(B) {
       l.value = !0;
       try {
@@ -5174,7 +5181,7 @@ Open the *Doc* panel to see this rendered.
         }
       }, [i("div", {
         class: "gp-pane-head"
-      }, [i(Pa, A({
+      }, [i(ba, A({
         modelValue: t.value
       }, {
         "onUpdate:modelValue": (w) => {
@@ -5185,17 +5192,17 @@ Open the *Doc* panel to see this rendered.
         variant: "outlined",
         mandatory: !0
       }), {
-        default: () => [i(P, {
+        default: () => [i(y, {
           size: "small",
           value: "gad"
         }, {
           default: () => [x("GAD")]
-        }), i(P, {
+        }), i(y, {
           size: "small",
           value: "gadt"
         }, {
           default: () => [x("GAD Template")]
-        }), i(P, {
+        }), i(y, {
           size: "small",
           value: "gadx"
         }, {
@@ -5225,21 +5232,21 @@ Open the *Doc* panel to see this rendered.
         style: {
           maxWidth: "120px"
         }
-      }), null), i(P, {
+      }), null), i(y, {
         size: "small",
         variant: "tonal",
         loading: l.value,
         onClick: () => M(!1)
       }, {
         default: () => [x("Format")]
-      }), i(P, {
+      }), i(y, {
         size: "small",
         variant: "tonal",
         loading: l.value,
         onClick: () => M(!0)
       }, {
         default: () => [x("Format & apply")]
-      }), i(P, {
+      }), i(y, {
         size: "small",
         color: "primary",
         prependIcon: "mdi-play",
@@ -5247,7 +5254,7 @@ Open the *Doc* panel to see this rendered.
         onClick: W
       }, {
         default: () => [x("Run")]
-      }), e.runner.doc && i(P, {
+      }), e.runner.doc && i(y, {
         size: "small",
         variant: c.value ? "flat" : "tonal",
         color: c.value ? "primary" : void 0,
@@ -5257,7 +5264,7 @@ Open the *Doc* panel to see this rendered.
         default: () => [x("Doc")]
       })])]), i("div", {
         class: "gp-editor"
-      }, [i(Et, A({
+      }, [i(Ht, A({
         key: t.value,
         modelValue: a.value
       }, {
@@ -5307,7 +5314,7 @@ Open the *Doc* panel to see this rendered.
           s.value = w, m.value++;
         }
       }, {
-        default: () => [i(P, {
+        default: () => [i(y, {
           class: "gp-doc-ctl",
           size: "small",
           height: "32",
@@ -5366,7 +5373,7 @@ Open the *Doc* panel to see this rendered.
   gadx: "gadx"
 };
 let uo = 1;
-const ua = (e = "", t = "gad") => ({
+const sa = (e = "", t = "gad") => ({
   id: uo++,
   source: e,
   dialect: t,
@@ -5430,7 +5437,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
     }
   },
   setup(e) {
-    const t = f(co.map((u) => ua(u.source, u.dialect)));
+    const t = f(co.map((u) => sa(u.source, u.dialect)));
     async function n(u) {
       u.running = !0;
       try {
@@ -5448,7 +5455,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
         u.running = !1;
       }
     }
-    const a = () => t.value.push(ua()), o = (u) => {
+    const a = () => t.value.push(sa()), o = (u) => {
       t.value.length > 1 && (t.value = t.value.filter((s) => s.id !== u));
     }, l = (u) => e.runner.diagnose ? (s) => e.runner.diagnose(s, At[u.dialect]) : void 0, r = et("gad-ide.notebook.editor", 220, 80, 4e3), c = et("gad-ide.notebook.doc", 420, 160, 4e3);
     return () => i("div", {
@@ -5465,7 +5472,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
       style: {
         height: `${r.size.value}px`
       }
-    }, [i(Et, A({
+    }, [i(Ht, A({
       key: u.id + ":" + u.dialect,
       modelValue: u.source
     }, {
@@ -5497,7 +5504,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
         u.gotoLine = s, u.gotoSeq++;
       }
     }, {
-      default: () => [i(P, {
+      default: () => [i(y, {
         class: "gp-doc-ctl",
         size: "small",
         height: "32",
@@ -5514,7 +5521,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
       onReset: r.reset
     }, null), i("div", {
       class: "gnb-bar"
-    }, [i(Pa, A({
+    }, [i(ba, A({
       modelValue: u.dialect
     }, {
       "onUpdate:modelValue": (s) => {
@@ -5525,17 +5532,17 @@ An indentation-based HTML template; \`@main\` is its public entry.
       variant: "outlined",
       mandatory: !0
     }), {
-      default: () => [i(P, {
+      default: () => [i(y, {
         size: "small",
         value: "gad"
       }, {
         default: () => [x("GAD")]
-      }), i(P, {
+      }), i(y, {
         size: "small",
         value: "gadt"
       }, {
         default: () => [x("GAD Template")]
-      }), i(P, {
+      }), i(y, {
         size: "small",
         value: "gadx"
       }, {
@@ -5563,7 +5570,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
       style: {
         maxWidth: "120px"
       }
-    }), null), i(P, {
+    }), null), i(y, {
       size: "small",
       color: "primary",
       prependIcon: "mdi-play",
@@ -5571,7 +5578,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
       onClick: () => n(u)
     }, {
       default: () => [x("Run")]
-    }), e.runner.doc && i(P, {
+    }), e.runner.doc && i(y, {
       size: "small",
       variant: u.showDoc ? "flat" : "tonal",
       color: u.showDoc ? "primary" : void 0,
@@ -5581,7 +5588,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
       }
     }, {
       default: () => [x("Doc")]
-    }), i(P, {
+    }), i(y, {
       size: "small",
       variant: "text",
       onClick: () => o(u.id)
@@ -5598,7 +5605,7 @@ An indentation-based HTML template; \`@main\` is its public entry.
     }, [x("↩ "), u.result.result]), (u.result.diagnostics ?? []).map((s, m) => i("div", {
       class: "gad-ide__diag",
       key: m
-    }, [s.line, x(":"), s.column, x(" "), s.message]))])])), i(P, {
+    }, [s.line, x(":"), s.column, x(" "), s.message]))])])), i(y, {
       size: "small",
       variant: "tonal",
       prependIcon: "mdi-plus",
@@ -5618,13 +5625,13 @@ async function L(e, t, n) {
   return o;
 }
 function Io(e = "") {
-  const t = (a) => e + a, n = $t(t("api/ide/"));
+  const t = (a) => e + a, n = qt(t("api/ide/"));
   return {
     /** the workspace's repository (Workspace.git) */
     git: n,
     /** gitFor is the repository of a folder of the workspace (one of
      * gitRepos): the Changes and Git panels on it. */
-    gitFor: (a) => a ? $t(t("api/ide/"), a) : n,
+    gitFor: (a) => a ? qt(t("api/ide/"), a) : n,
     /** gitRepos are the repositories of the workspace: "" when it is in
      * one, then its folders that are one. */
     gitRepos: () => L("GET", t("api/ide/git/repos")).then((a) => a.repos || []),
@@ -5684,7 +5691,7 @@ export {
   Lo as ChangesPanel,
   Ha as DEFAULT_DOCK_TITLES,
   _l as DEFAULT_FILE_TYPES,
-  Dt as DEFAULT_IDE_OWN_MESSAGES,
+  jt as DEFAULT_IDE_OWN_MESSAGES,
   Q as DEFAULT_MESSAGES,
   Yo as DiffBrowser,
   Fo as DiffMergeView,
@@ -5695,7 +5702,7 @@ export {
   Uo as GIT_I18N_MESSAGES,
   Jo as GIT_I18N_NAMESPACE,
   Xo as GIT_MESSAGES_PT_BR,
-  Et as GadEditor,
+  Ht as GadEditor,
   wl as GadEditorView,
   Eo as GadIde,
   Wo as GadNotebook,
@@ -5703,14 +5710,14 @@ export {
   Qo as GitPanel,
   zo as IDE_I18N_MESSAGES,
   Zl as IDE_I18N_NAMESPACE,
-  ga as IDE_OWN_MESSAGES_PT_BR,
+  Ia as IDE_OWN_MESSAGES_PT_BR,
   q as IdeControllerKey,
-  Ba as InspectorNode,
+  ka as InspectorNode,
   Gn as KIND_ICONS,
   Oo as LANGUAGES,
   _o as ResizeHandle,
   An as StructureTree,
-  Bt as badgeText,
+  za as badgeText,
   Un as chevronOf,
   an as createController,
   qn as createDockState,
@@ -5720,13 +5727,13 @@ export {
   wo as httpIdeApi,
   Na as ideApi,
   Zn as kindIcon,
-  aa as langExtension,
-  ha as langOf,
+  ta as langExtension,
+  fa as langOf,
   qo as languageExtensions,
   $o as languageOf,
   Ro as probeIde,
   ed as renamedTo,
-  zt as renderDocMarkdown,
+  Dt as renderDocMarkdown,
   Xn as splitActions,
   td as statusColor,
   Ho as stripButtonOf,

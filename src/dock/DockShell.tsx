@@ -5,7 +5,7 @@
 import { computed, defineComponent, onBeforeUnmount, ref, type PropType } from "vue";
 import { DockviewVue, themeDark, themeLight } from "dockview-vue";
 import type { DockviewApi, DockviewReadyEvent, IDockviewPanel, VueComponent } from "dockview-vue";
-import { VBtn, VList, VListItem, VMenu } from "../vuetify";
+import { VBtn, VIcon, VList, VListItem, VMenu } from "../vuetify";
 import { badgeText, splitActions } from "./strips";
 import type { DockState } from "./state";
 import "./dock.css";
@@ -44,12 +44,19 @@ function actionsFor(
       onBeforeUnmount(() => off.dispose());
       // not a drag of the header, not its activation
       const stop = { onPointerdown: (e: Event) => e.stopPropagation() };
-      const btn = (a: PanelAction) => (
-        <VBtn key={a.id} size="x-small" variant={a.primary ? "tonal" : "text"} density="comfortable"
-          icon={a.icon} title={a.title} disabled={a.disabled} data-panel-action={a.id} onClick={a.onClick} {...stop}>
-          {badgeText(a.badge) ? <span class="gad-dock__action-badge">{badgeText(a.badge)}</span> : undefined}
-        </VBtn>
-      );
+      // an action's button: its icon (no children without a badge: a default
+      // slot, even empty, hides the icon)
+      const btn = (a: PanelAction) => {
+        const p = { key: a.id, size: "x-small", variant: a.primary ? "tonal" : "text", density: "comfortable", color: a.primary ? "primary" : undefined,
+          icon: a.icon, title: a.title, disabled: a.disabled, "data-panel-action": a.id, onClick: a.onClick, ...stop };
+        const badge = badgeText(a.badge);
+        return badge ? (
+          <VBtn {...p}>
+            <VIcon icon={a.icon} />
+            <span class="gad-dock__action-badge">{badge}</span>
+          </VBtn>
+        ) : <VBtn {...p} />;
+      };
       return () => {
         const p = props.params.activePanel;
         if (!p) return null;
