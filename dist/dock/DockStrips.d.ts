@@ -1,4 +1,5 @@
 import { type PropType } from "vue";
+import "./dock.css";
 import { type DockTitles, type StripButton } from "./types";
 declare const _default: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
     /** the buttons, in their order (StripButton) */

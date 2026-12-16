@@ -8,6 +8,7 @@ import type { DockviewApi, DockviewReadyEvent, IDockviewPanel, VueComponent } fr
 import { VBtn, VList, VListItem, VMenu } from "../vuetify";
 import { badgeText, splitActions } from "./strips";
 import type { DockState } from "./state";
+import "./dock.css";
 import { DEFAULT_DOCK_TITLES, type DockTitles, type PanelAction } from "./types";
 
 /** The common actions of every group, after its active panel's. */

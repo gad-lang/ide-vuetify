@@ -1,6 +1,7 @@
 import { type PropType } from "vue";
 import type { DockviewReadyEvent, VueComponent } from "dockview-vue";
 import type { DockState } from "./state";
+import "./dock.css";
 import { type DockTitles, type PanelAction } from "./types";
 /** The common actions of every group, after its active panel's. */
 export interface GroupActions {

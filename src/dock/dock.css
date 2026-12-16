@@ -1,0 +1,127 @@
+/* The strips of fixed buttons (DockStrips) and the actions of a group of
+   the dock (DockShell): the IDE's, any app's. */
+.gad-ide__main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.gad-ide__dock {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.gad-ide__header-spacer {
+  flex: 1 1 auto;
+}
+/* The strips: the panels opened by a click — Git, Changes below, the Preview
+   at the right —, closed a button each, open marked, with their expand. */
+.gad-ide__strip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 1px 6px;
+  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  background: rgb(var(--v-theme-surface));
+  font-size: 12px;
+}
+.gad-ide__strip--side {
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  width: 26px;
+  padding: 6px 1px;
+  border-top: 0;
+  border-left: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+.gad-ide__strip--left {
+  border-left: 0;
+  border-right: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+.gad-ide__strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.gad-ide__strip--side .gad-ide__strip-item {
+  flex-direction: column;
+}
+.gad-ide__strip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: inherit;
+  opacity: 0.8;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gad-ide__strip-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(var(--v-theme-on-surface), 0.06);
+}
+.gad-ide__strip-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gad-ide__strip-btn--open {
+  opacity: 1;
+  background: rgba(var(--v-theme-primary), 0.12);
+}
+.gad-ide__strip--side .gad-ide__strip-btn {
+  writing-mode: vertical-rl;
+  padding: 6px 2px;
+}
+.gad-ide__strip-expand {
+  padding: 2px 4px;
+}
+.gad-ide__strip--left .gad-ide__strip-btn {
+  transform: rotate(180deg);
+}
+.gad-ide__strip--side .gad-ide__strip-item + .gad-ide__strip-item {
+  margin-top: 6px;
+}
+
+/* The dock (DockStrips): the strips around the middle, the bottom one below. */
+.gad-dock {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.gad-ide__strip-badge {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-primary), 0.18);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+.gad-ide__strip--side .gad-ide__strip-badge {
+  padding: 4px 0;
+}
+/* The actions of a group's active panel, at the right of its header. */
+.gad-dock__actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 2px;
+  gap: 1px;
+}
+.gad-dock__action-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 9px;
+  line-height: 12px;
+  min-width: 12px;
+  border-radius: 6px;
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+

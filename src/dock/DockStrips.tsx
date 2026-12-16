@@ -7,6 +7,7 @@
 import { computed, defineComponent, type PropType } from "vue";
 import { VIcon } from "../vuetify";
 import { badgeText, chevronOf, groupStrips } from "./strips";
+import "./dock.css";
 import { DEFAULT_DOCK_TITLES, type DockTitles, type StripButton, type StripSide } from "./types";
 
 export default defineComponent({
@@ -88,7 +89,8 @@ export default defineComponent({
                 {g.left.map((b) => button(b, "left"))}
               </div>
             )}
-            <div class="gad-ide__dock">{slots.default?.()}</div>
+            {/* the middle: any app's (a vnode of its Vue: no type of ours) */}
+            <div class="gad-ide__dock">{slots.default?.() as any}</div>
             {g.right.length > 0 && (
               <div class="gad-ide__strip gad-ide__strip--side gad-ide__strip--right" data-ide-strip-right>
                 {g.right.map((b) => button(b, "right"))}
