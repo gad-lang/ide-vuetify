@@ -7,6 +7,8 @@
 // settings). Requires Vue 3, Vuetify 3 and dockview-vue as peer dependencies.
 export { default as GadIde } from "./GadIde";
 export type { ExtraPanel, HeaderAction } from "./extraPanels";
+// the strips and the dock, for any app (the content editors of go-rvq/rvq#37)
+export * from "./dock";
 export {
   DEFAULT_MESSAGES,
   DEFAULT_IDE_OWN_MESSAGES,

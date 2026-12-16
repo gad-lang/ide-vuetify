@@ -204,6 +204,46 @@
   margin-top: 6px;
 }
 
+/* The dock (DockStrips): the strips around the middle, the bottom one below. */
+.gad-dock {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.gad-ide__strip-badge {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-primary), 0.18);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+.gad-ide__strip--side .gad-ide__strip-badge {
+  padding: 4px 0;
+}
+/* The actions of a group's active panel, at the right of its header. */
+.gad-dock__actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 2px;
+  gap: 1px;
+}
+.gad-dock__action-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 9px;
+  line-height: 12px;
+  min-width: 12px;
+  border-radius: 6px;
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+
 /* Editor panel toolbar (Save/Format/Run/Debug/… + right-aligned Settings). */
 .pnl-toolbar {
   display: flex;

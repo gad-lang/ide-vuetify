@@ -1,5 +1,6 @@
 export { default as GadIde } from "./GadIde";
 export type { ExtraPanel, HeaderAction } from "./extraPanels";
+export * from "./dock";
 export { DEFAULT_MESSAGES, DEFAULT_IDE_OWN_MESSAGES, IDE_OWN_MESSAGES_PT_BR, IDE_I18N_MESSAGES, IDE_I18N_NAMESPACE, useIdeMessages, type IdeMessages, type IdeOwnMessages, } from "./messages";
 export { GIT_I18N_MESSAGES, GIT_I18N_NAMESPACE, GIT_MESSAGES_PT_BR } from "@gad-lang/git-vuetify";
 export { default as GadEditor } from "./GadEditor";

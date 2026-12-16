@@ -5,8 +5,7 @@
 // (open the Settings dialog via the exposed `openSettings()`). Three v-models:
 // `layoutConfig` (dockview layout), `config` (Settings document) and
 // `runProfiles`, plus `runMode`. Backend-agnostic via `api`.
-import { computed, defineComponent, onBeforeUnmount, onMounted, provide, reactive, ref, watch, type PropType } from "vue";
-import { DockviewVue, themeDark, themeLight } from "dockview-vue";
+import { computed, defineComponent, onBeforeUnmount, onMounted, provide, watch, type PropType } from "vue";
 import type { DockviewApi, DockviewReadyEvent, SerializedDockview, VueComponent } from "dockview-vue";
 import { createController, IdeControllerKey, IdeGitCommitKey } from "./controller";
 import type { IdeApi, RunMode, RunProfile, UploadedFile, Workspace } from "./api";
@@ -31,7 +30,8 @@ import PanelChanges from "./panels/PanelChanges";
 import PanelGit from "./panels/PanelGit";
 import { IdeExtraPanelsKey, type ExtraPanel, type HeaderAction } from "./extraPanels";
 import { IdeMessagesKey, useIdeMessages, type IdeMessages } from "./messages";
-import { VBtn, VIcon } from "./vuetify";
+import { VBtn } from "./vuetify";
+import { createDockState, DockShell, DockStrips, type StripButton } from "./dock";
 
 // The dockview theme CSS is the consumer's responsibility (like Vuetify's
 // styles): import "dockview-core/dist/styles/dockview.css" once in the host app.
@@ -186,7 +186,10 @@ export default defineComponent({
     let disposer: { dispose(): void } | null = null;
     let applyingExternal = false;
     let lastJSON = "";
-    const visible = reactive(new Set<string>());
+    // the panels open and the one maximized, which the strips read (DockShell
+    // keeps it)
+    const dock = createDockState();
+    const visible = dock.visible;
 
     // the workspace in a git repository (Workspace.git, api.git): the Changes
     // and Git panels, opened by their buttons as the host's are
@@ -271,22 +274,7 @@ export default defineComponent({
     function dropUnknown(api: DockviewApi) {
       for (const p of [...api.panels]) if (!hasPanel(p.id)) api.removePanel(p);
     }
-    // the panel expanded over the others (dockview's maximize), if any
-    const maximized = ref("");
-    function syncVisible() {
-      if (!dv) return;
-      visible.clear();
-      for (const p of dv.panels) visible.add(p.id);
-      maximized.value = dv.panels.find((p) => p.api.isMaximized())?.id ?? "";
-    }
-    // toggleMaximized expands the panel id over the others, or brings it back
-    function toggleMaximized(id: string) {
-      const p = dv?.getPanel(id);
-      if (!p) return;
-      if (p.api.isMaximized()) p.api.exitMaximized();
-      else p.api.maximize();
-      syncVisible();
-    }
+    const syncVisible = dock.sync;
 
     // retitle gives a restored layout's panels their titles of now (a layout
     // saved with an older one: "Docs", now "Preview").
@@ -320,10 +308,9 @@ export default defineComponent({
       }
       syncVisible();
       lastJSON = JSON.stringify(dv.toJSON());
-      const offMax = dv.onDidMaximizedGroupChange(() => syncVisible());
+      // (the panels open and the maximized one: DockShell's)
       const offLayout = dv.onDidLayoutChange(() => {
         if (!dv) return;
-        syncVisible();
         if (applyingExternal) return;
         const json = dv.toJSON();
         const s = JSON.stringify(json);
@@ -332,7 +319,7 @@ export default defineComponent({
           emit("update:layoutConfig", json);
         }
       });
-      disposer = { dispose: () => { offMax.dispose(); offLayout.dispose(); } };
+      disposer = { dispose: () => offLayout.dispose() };
     }
 
     // External layoutConfig changes (e.g. a restore) re-apply to the dockview.
@@ -456,61 +443,39 @@ export default defineComponent({
       </VBtn>
     );
 
-    // the bottom strip's buttons: open or closed, a click turns it
-    const bottomButtons = computed(() => extraPanels.buttons.value.filter((b) => b.bottom && b.strip === "bottom"));
-    // a strip's button (the bottom's, the right's): a click opens its panel,
-    // another closes it; open, a button beside it expands it over the others
-    // and brings it back
-    const stripBtn = (b: { id: string; label: string; icon: string }, side: "bottom" | "right" | "left" = "bottom", onOpen = () => extraPanels.open(b.id), disabled = false) => {
-      const open = visible.has(b.id);
-      const max = maximized.value === b.id;
-      // its expand button in its tab: none here
-      const expand = open && !tabExpand.has(b.id);
-      const chevron =
-        side === "right" ? (open ? "mdi-chevron-right" : "mdi-chevron-left")
-          : side === "left" ? (open ? "mdi-chevron-left" : "mdi-chevron-right")
-            : open ? "mdi-chevron-down" : "mdi-chevron-up";
-      return (
-        <span key={b.id} class="gad-ide__strip-item">
-          <button
-            type="button"
-            class={["gad-ide__strip-btn", { "gad-ide__strip-btn--open": open }]}
-            title={b.label}
-            disabled={disabled}
-            data-extra-open={b.id}
-            data-open={open ? "true" : "false"}
-            onClick={() => (open ? togglePanel(b.id, false) : onOpen())}
-          >
-            <VIcon size="16" icon={b.icon} />
-            <span class="gad-ide__strip-label">{b.label}</span>
-            <VIcon size="14" icon={chevron} />
-          </button>
-          {expand && (
-            <button
-              type="button"
-              class="gad-ide__strip-btn gad-ide__strip-expand"
-              title={max ? messages.value.restore : messages.value.expand}
-              data-strip-expand={b.id}
-              data-maximized={max ? "true" : "false"}
-              onClick={() => toggleMaximized(b.id)}
-            >
-              <VIcon size="14" icon={max ? "mdi-arrow-collapse" : "mdi-arrow-expand"} />
-            </button>
-          )}
-        </span>
-      );
-    };
-    const previewBtn = { id: "docs", label: messages.value.preview, icon: "mdi-file-eye-outline" };
-    // the left strip: the Editor, the Explorer, the Structure, then the
-    // panels whose button is there (Changes)
-    const leftBtns = computed(() =>
-      [
+    // the strips' buttons (DockStrips): the left one's — the Editor, the
+    // Explorer, the Structure, then the panels whose button is there
+    // (Changes) —, the right one's (the Preview), the bottom one's (the
+    // panels placed below: Git, the host's); their expand beside them while
+    // open, unless their tab has it
+    const stripButtons = computed<StripButton[]>(() => {
+      const side = (b: { id: string; label: string; icon: string }, s: "left" | "right"): StripButton =>
+        ({ ...b, side: s, expand: !tabExpand.has(b.id) });
+      const own = [
         { id: "editor", label: messages.value.editor, icon: "mdi-file-document-edit-outline" },
         { id: "explorer", label: messages.value.explorer, icon: "mdi-file-tree-outline" },
         { id: "structure", label: messages.value.structure, icon: "mdi-file-tree" },
-      ].filter((b) => hasPanel(b.id)),
-    );
-    const leftExtras = computed(() => extraPanels.buttons.value.filter((b) => b.bottom && b.strip === "left"));
+      ].filter((b) => hasPanel(b.id));
+      const buttons = extraPanels.buttons.value;
+      return [
+        ...own.map((b) => side(b, "left")),
+        ...buttons.filter((b) => b.bottom && b.strip === "left").map((b) => side(b, "left")),
+        ...(hasPanel("docs")
+          ? [{ ...side({ id: "docs", label: messages.value.preview, icon: "mdi-file-eye-outline" }, "right"),
+              disabled: !ctx.openPath.value && !visible.has("docs") }]
+          : []),
+        ...buttons.filter((b) => b.bottom && b.strip === "bottom")
+          .map((b): StripButton => ({ ...b, side: "bottom", expand: !tabExpand.has(b.id) })),
+      ];
+    });
+    // a strip's button clicked: its panel open (the Preview by the editor's
+    // request, the left column at its width), or closed
+    function onStripToggle(id: string, show: boolean) {
+      if (!show) togglePanel(id, false);
+      else if (id === "explorer" || id === "structure") openSide(id);
+      else if (id === "docs") ctx.requestDocs();
+      else extraPanels.open(id);
+    }
 
     const panelToggles = computed<PanelToggle[]>(() =>
       panelDefs.value.map((p) => ({ id: p.id, label: p.label, visible: visible.has(p.id) })),
@@ -535,10 +500,6 @@ export default defineComponent({
 
     onMounted(() => void ctx.init());
     onBeforeUnmount(() => disposer?.dispose());
-
-    // dockview v7 themes via a `theme` option object (not a CSS ancestor class);
-    // the default is themeAbyss (dark), so it must be set and kept in sync.
-    const dvTheme = computed(() => (props.dark ? themeDark : themeLight));
 
     return () => (
       <div class="gad-ide">
@@ -566,35 +527,14 @@ export default defineComponent({
             ),
           )}
         </div>
-        <div class="gad-ide__main">
-          {leftBtns.value.length + leftExtras.value.length > 0 && (
-            <div class="gad-ide__strip gad-ide__strip--side gad-ide__strip--left" data-ide-strip-left>
-              {leftBtns.value.map((b) => stripBtn(b, "left", () => (b.id === "editor" ? extraPanels.open(b.id) : openSide(b.id))))}
-              {leftExtras.value.map((b) => stripBtn(b, "left"))}
-            </div>
-          )}
-          <div class="gad-ide__dock">
-            <DockviewVue style={{ height: "100%" }} theme={dvTheme.value} components={allComponents}
-              defaultTabComponent={PanelTab as unknown as VueComponent} onReady={onReady} />
-          </div>
-          {/* The right strip: the Preview — closed, its button; a click opens
-              it right of the editor (its width by the sash), another closes it. */}
-          {hasPanel("docs") && (
-            <div class="gad-ide__strip gad-ide__strip--side gad-ide__strip--right" data-ide-strip-right>
-              {stripBtn(previewBtn, "right", () => ctx.requestDocs(), !ctx.openPath.value && !visible.has("docs"))}
-            </div>
-          )}
-        </div>
-        {/* The bottom strip: the panels placed below (Git, Changes, the
-            host's) — closed, a button each; a click opens it below the
-            layout (its height by the sash, kept), another closes it. */}
-        {bottomButtons.value.length > 0 && (
-          <div class="gad-ide__strip" data-ide-strip>
-            {bottomButtons.value.filter((b) => b.align === "left").map((b) => stripBtn(b))}
-            <span class="gad-ide__header-spacer" />
-            {bottomButtons.value.filter((b) => b.align === "right").map((b) => stripBtn(b))}
-          </div>
-        )}
+        {/* The strips (the panels opened by a click: a button each, open
+            marked, with its expand) around the dockview. */}
+        <DockStrips buttons={stripButtons.value} isOpen={dock.isOpen} maximized={dock.maximized.value}
+          titles={{ expand: messages.value.expand, restore: messages.value.restore }}
+          onToggle={onStripToggle} onExpand={dock.toggleMaximized}>
+          <DockShell state={dock} dark={props.dark} components={allComponents}
+            tabComponent={PanelTab as unknown as VueComponent} onReady={onReady} />
+        </DockStrips>
 
         <SettingsDialog
           modelValue={ctx.settingsOpen.value}
